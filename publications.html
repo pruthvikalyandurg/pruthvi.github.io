@@ -1,355 +1,299 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publications · Dr. Pruthvi Kalyandurg, PhD</title>
-<meta name="description" content="Peer-reviewed publications and book chapters across plant pathology, RNA interference, virology, and plant–microbe interactions.">
-<meta name="theme-color" content="#faf8f4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Peer-reviewed papers and book chapters by Dr. Pruthvi Kalyandurg on plant pathology, RNA biology, virology and plant-microbe interactions.">
+<link rel="canonical" href="https://drpruthvi.com/publications.html">
+<script>
+(function(){document.documentElement.classList.add('js')})();
+</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/schibsted-grotesk.woff2" crossorigin>
 <style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/schibsted-grotesk.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:italic;font-weight:400 900;font-display:swap;src:url('fonts/schibsted-grotesk-italic.woff2') format('woff2')}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#faf8f4;--bg2:#f0ebe2;--bg3:#e8e1d6;
-  --line:rgba(28,26,23,0.12);--text:#1c1a17;--muted:rgba(28,26,23,0.56);--faint:rgba(28,26,23,0.32);
-  --accent:#8a6120;--accent-soft:rgba(138,97,32,0.12);--pair:#4e8c60;
-  --serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--maxw:1180px;
+  --paper:#f1f0ea; --paper2:#e6e5dd; --ink:#0f120f; --mute:#5a6058; --rule:rgba(15,18,15,.16);
+  --gfp:#0a7a3e; --cy3:#c93622;
+  --night:#070907; --night-ink:#eef0e8; --night-mute:#9aa197; --glow:#5fe08c; --ember:#ff6f58;
+  --display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --text:Aptos,'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;
+  --mono:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --ease:cubic-bezier(.2,.7,.1,1);
 }
-[data-theme="dark"]{
-  --bg:#0c0b0f;--bg2:#131217;--bg3:#17161c;
-  --line:rgba(240,236,227,0.14);--text:#f0ece3;--muted:rgba(240,236,227,0.60);--faint:rgba(240,236,227,0.30);
-  --accent:#d4aa60;--accent-soft:rgba(212,170,96,0.14);--pair:#6faa86;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;transition:background .5s,color .5s}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
 a{color:inherit}
-::selection{background:var(--accent-soft)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gfp);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gfp);outline-offset:3px}
+.mono{font-family:var(--mono);font-weight:500;font-size:.86rem;font-weight:500;letter-spacing:.01em;line-height:1.45}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:300;font-family:var(--mono);font-weight:500;font-size:.86rem}
+.skip:focus{left:0}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem clamp(1.5rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center}
-nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 30%,transparent);opacity:.92;pointer-events:none;transition:background .5s}
-.nav-logo{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--text);position:relative;z-index:1}
-.nav-right{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.4rem);position:relative;z-index:1}
-.nav-links{display:flex;gap:2.2rem;list-style:none}
-.nav-links a{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.theme-toggle{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.2s;font-size:.9rem;line-height:1}
-.theme-toggle:hover{color:var(--text);border-color:var(--accent)}
-.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
-.nav-burger span{width:22px;height:1.5px;background:var(--text)}
+/* ── nav ── */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav{transition:transform .45s var(--ease)}
+.nav.up{transform:translateY(-110%)}
+.nav-name{font-family:var(--display);font-weight:500;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a,.nav-btn{font-family:var(--mono);font-weight:500;font-size:.8rem;text-decoration:none;position:relative;padding:.3rem 0}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;gap:1.4rem;align-items:center}
+.nav-btn{border:1px solid currentColor;border-radius:99px;padding:.28rem .7rem}
+.menu-btn{display:none}
+.sheet{position:fixed;inset:0;z-index:90;background:var(--night);color:var(--night-ink);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:.2rem;transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet a{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,11vw,4rem);line-height:1.1;text-decoration:none;letter-spacing:-.03em}
 
-.page-hero{max-width:var(--maxw);margin:0 auto;padding:11rem clamp(1.5rem,4vw,3rem) 4rem;border-bottom:1px solid var(--line)}
-.tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.9rem;margin-bottom:2rem}
-.tag::before{content:'';width:1.4rem;height:1px;background:var(--accent)}
-.page-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:1.6rem}
-.page-title em{font-style:italic;color:var(--accent)}
-.page-sub{font-size:1.05rem;color:var(--muted);line-height:1.8;max-width:60ch;margin-bottom:3rem}
-.hstats{display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,4rem);padding-top:2.4rem;border-top:1px solid var(--line)}
-.hstat-num{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);line-height:1}
-.hstat-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(4rem,8vh,6rem) clamp(1.5rem,4vw,3rem)}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.theme-card{background:var(--bg);padding:2.4rem}
-.theme-card .k{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
-.theme-card h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.3;margin-bottom:.8rem}
-.theme-card p{font-size:.88rem;color:var(--muted);line-height:1.75}
-
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:3rem}
-.fbtn{background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.1rem;cursor:pointer;transition:.2s}
-.fbtn:hover{color:var(--text);border-color:var(--accent)}
-.fbtn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-
-.pub{display:grid;grid-template-columns:5rem 1fr;gap:clamp(1rem,3vw,2.5rem);padding:2.4rem 0;border-top:1px solid var(--line)}
-.pub:last-of-type{border-bottom:1px solid var(--line)}
-.pub.hidden{display:none}
-.pub.first{background:var(--accent-soft);margin:0 -1.4rem;padding:2.4rem 1.4rem}
-.pub-year{font-family:var(--serif);font-style:italic;font-size:.88rem;color:var(--accent);padding-top:.2rem}
-.pub-title{font-family:var(--serif);font-weight:400;font-size:1.08rem;line-height:1.4;margin-bottom:.55rem}
-.pub-title em{font-style:italic}
-.pub-journal{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
-.pub-authors{font-size:.84rem;color:var(--muted);margin-bottom:.8rem;line-height:1.55}
-.pub-authors strong{color:var(--text);font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
-.t{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:.2rem .6rem}
-.doi{font-size:.76rem;color:var(--accent);text-decoration:none;transition:opacity .2s}
-.doi:hover{opacity:.7}
-.badge{display:inline-block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-soft);padding:.18rem .55rem;margin-left:.6rem;vertical-align:middle}
-.chapter{font-size:.7rem;color:var(--muted);font-style:normal}
-.note{font-size:.82rem;font-style:italic;color:var(--muted);line-height:1.6;margin:.4rem 0 .85rem}
-.scholar{margin-top:3rem;padding:1.5rem 1.8rem;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:.85rem;color:var(--muted);line-height:1.7}
-.scholar a{color:var(--accent);text-decoration:none}
-.scholar a:hover{text-decoration:underline}
-
-footer{border-top:1px solid var(--line);padding:2.4rem clamp(1.5rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
-.footer-name{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--muted)}
-.footer-links{display:flex;gap:1.8rem}
-.footer-links a{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--text)}
-.footer-copy{font-size:.7rem;color:var(--faint)}
-
-.reveal{opacity:0;transform:translateY(1.4rem);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-
-@media(max-width:880px){
-  .nav-links{position:fixed;inset:0 0 auto;top:0;flex-direction:column;gap:1.8rem;background:var(--bg);padding:6rem 2rem 2.5rem;transform:translateY(-100%);transition:transform .4s;box-shadow:0 10px 40px rgba(0,0,0,.12)}
-  .nav-links.open{transform:none}
-  .nav-burger{display:flex}
-  .themes{grid-template-columns:1fr}
-  .pub{grid-template-columns:1fr;gap:.5rem}
-  .pub.first{margin:0;padding:2.4rem 0}
-  footer{flex-direction:column;text-align:center}
+.head{padding:clamp(8rem,22vh,13rem) var(--pad) clamp(2.5rem,6vh,4rem);max-width:1360px;margin:0 auto}
+.head h1{font-family:var(--display);font-weight:500;font-size:clamp(2.9rem,10.5vw,10.5rem);line-height:.92;letter-spacing:-.04em}
+.head h1 span{display:inline-block}
+.js .head h1 span{transform:translateY(40%);opacity:0;transition:transform .9s var(--ease),opacity .6s}
+.js .head.on h1 span{transform:none;opacity:1}
+.head p{max-width:52ch;margin-top:2rem;color:var(--mute);font-size:1.2rem;line-height:1.5}
+.band{height:clamp(120px,24vh,240px);background:url('images/web/stereo-2.jpg') center/cover;position:relative}
+.band span{position:absolute;right:var(--pad);bottom:.7rem;color:#111;background:rgba(241,240,234,.82);padding:.25rem .55rem}
+.list{max-width:1360px;margin:0 auto;padding:clamp(2.5rem,6vh,4rem) var(--pad) clamp(4rem,10vh,7rem)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;position:sticky;top:0;z-index:5;background:var(--paper);padding:1rem 0;transition:background .4s}
+.fbtn{font-family:var(--mono);font-weight:500;font-size:.8rem;border:1px solid var(--rule);border-radius:99px;padding:.4rem .9rem;transition:.2s}
+.fbtn:hover{border-color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute);margin-left:auto;align-self:center}
+.pub{display:grid;grid-template-columns:clamp(4.5rem,12vw,11rem) 1fr auto;gap:1rem clamp(1rem,3vw,2.6rem);align-items:baseline;padding:1.8rem 0;border-top:1px solid var(--rule)}
+.pub:last-of-type{border-bottom:1px solid var(--rule)}
+.pub[hidden]{display:none}
+.pub .y{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4.4vw,4rem);line-height:.9;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .35s}
+.pub:hover .y{color:var(--ink)}
+.pub.same .y{visibility:hidden}
+.pub h3{font-family:var(--text);font-weight:400;font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.3;max-width:56ch}
+.pub h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.pub h3 a:hover{background-size:100% 1px}
+.pub .au{font-size:.98rem;color:var(--mute);margin-top:.5rem;max-width:60ch}
+.pub .au strong{color:var(--ink);font-weight:500}
+.pub .j{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute);margin-top:.6rem;display:flex;gap:1rem;flex-wrap:wrap}
+.pub .j i{font-style:normal;color:var(--gfp)}
+.pub .j i.ch{color:var(--cy3)}
+.pub .note{margin-top:.8rem;max-width:56ch;font-style:italic;border-left:2px solid var(--gfp);padding-left:.9rem}
+.pub .a{font-family:var(--mono);font-size:1.2rem;text-decoration:none;transition:transform .3s var(--ease)}
+.pub:hover .a{transform:translate(.25rem,-.25rem)}
+.scholar{margin-top:2.4rem;color:var(--mute);max-width:60ch}
+footer{border-top:1px solid var(--rule);padding:1.6rem var(--pad);display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute)}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule);margin-left:1.4rem}
+footer a:first-child{margin-left:0}
+footer a:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:900px){
+  .nav-links{display:none}.menu-btn{display:inline-block}
+  .pub{grid-template-columns:1fr auto}
+  .pub .y{grid-column:1/-1;font-size:2.2rem}
+  .pub.same .y{display:none}
+  .count{margin-left:0;width:100%}
+  .filters{position:static;padding:0}
 }
-@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important}.js .head h1 span{transform:none;opacity:1}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo">Pruthvi Kalyandurg</a>
+<a class="skip" href="#list">Skip to the list</a>
+<header class="nav">
+  <a class="nav-name" href="index.html">Pruthvi Kalyandurg</a>
   <div class="nav-right">
-    <ul class="nav-links" id="navlinks">
+    <ul class="nav-links">
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#research">Research</a></li>
-      <li><a href="index.html#education">Education</a></li>
-      <li><a href="publications.html" class="active">Publications</a></li>
+      <li><a href="index.html#path">Path</a></li>
+      <li><a href="publications.html" aria-current="page">Publications</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
-    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="nav-btn menu-btn" id="menu" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#research">Research</a>
+  <a href="index.html#path">Path</a>
+  <a href="index.html#photos">Photos</a>
+  <a href="index.html#contact">Contact</a>
 </nav>
 
-<div class="page-hero">
-  <div class="tag">Scientific Record</div>
-  <h1 class="page-title">Publications<br><em>&amp; research output.</em></h1>
-  <p class="page-sub">Thirteen peer-reviewed papers and two book chapters across plant pathology, RNA interference, virology, and plant-microbe interactions, including first-author work on the molecular biology of plant viruses and RNA-based crop protection.</p>
-  <div class="hstats">
-    <div><div class="hstat-num">13</div><div class="hstat-label">Peer-reviewed papers</div></div>
-    <div><div class="hstat-num">4</div><div class="hstat-label">First-author papers</div></div>
-    <div><div class="hstat-num">2</div><div class="hstat-label">Book chapters</div></div>
-    <div><div class="hstat-num">16+</div><div class="hstat-label">Years of research</div></div>
-  </div>
+<main>
+<div class="head" id="head">
+  <h1><span>Publications</span></h1>
+  <p>Thirteen peer-reviewed papers and two book chapters across plant pathology, RNA interference, virology, and plant-microbe interactions, including first-author work on the molecular biology of plant viruses and RNA-based crop protection.</p>
 </div>
+<div class="band" role="img" aria-label="Stereo micrograph of blue-stained spores and threads on a leaf surface"><span class="mono">Stereo microscope. Scale bar 100 µm.</span></div>
 
-<section class="wrap" style="padding-bottom:0">
-  <div class="tag">Research themes</div>
-  <div class="themes">
-    <div class="theme-card reveal">
-      <div class="k">Plant pathology</div>
-      <h3>Disease &amp; protection</h3>
-      <p>From characterising virus diversity across continents to demonstrating RNA-based protection against potato late blight, targeting disease at its molecular root.</p>
-    </div>
-    <div class="theme-card reveal">
-      <div class="k">RNA biology</div>
-      <h3>Interference &amp; silencing</h3>
-      <p>Viral suppressors of RNA silencing, small-RNA delivery, cross-kingdom signalling, and Dicer-dependent RNAi in fungal interactions.</p>
-    </div>
-    <div class="theme-card reveal">
-      <div class="k">Sustainable agriculture</div>
-      <h3>Biocontrol &amp; growth</h3>
-      <p>Beneficial microbes, from biocontrol bacteria to mycoparasitic fungi, characterised as alternatives to chemical inputs.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="tag">All publications</div>
+<section class="list" id="list">
   <div class="filters" role="group" aria-label="Filter publications">
-    <button class="fbtn active" data-f="all">All</button>
-    <button class="fbtn" data-f="pathology">Plant pathology</button>
-    <button class="fbtn" data-f="rna">RNA biology</button>
-    <button class="fbtn" data-f="biocontrol">Biocontrol</button>
-    <button class="fbtn" data-f="virology">Virology</button>
+    <button class="fbtn" data-f="all" aria-pressed="true">All</button>
+    <button class="fbtn" data-f="pathology" aria-pressed="false">Plant pathology</button>
+    <button class="fbtn" data-f="rna" aria-pressed="false">RNA biology</button>
+    <button class="fbtn" data-f="biocontrol" aria-pressed="false">Biocontrol</button>
+    <button class="fbtn" data-f="virology" aria-pressed="false">Virology</button>
+    <span class="count" id="count" aria-live="polite"></span>
   </div>
 
-  <div id="list">
-
-    <article class="pub reveal" data-t="pathology rna">
-      <div class="pub-year">2025</div>
+    <article class="pub" data-t="pathology rna">
+      <span class="y">2025</span>
       <div>
-        <div class="pub-title">Heterologous production of cyprosin B in <em>Nicotiana benthamiana</em>: unveiling the role of the plant-specific insert domain in protein function and subcellular localisation</div>
-        <div class="pub-journal">Plant Biotechnology Journal</div>
-        <div class="pub-authors">Muthusamy S, Vetukuri RR, Lundgren A, Kim S, <strong>Kalyandurg PB</strong>, et al.</div>
-        <div class="tags"><span class="t">N. benthamiana</span><span class="t">Protein production</span><span class="t">Confocal</span></div>
-        <a class="doi" href="https://doi.org/10.1111/pbi.70339" target="_blank" rel="noopener">DOI: 10.1111/pbi.70339 ↗</a>
+        <h3><a href="https://doi.org/10.1111/pbi.70339" target="_blank" rel="noopener">Heterologous production of cyprosin B in <em>Nicotiana benthamiana</em>: unveiling the role of the plant-specific insert domain in protein function and subcellular localisation</a></h3>
+        <p class="au">Muthusamy S, Vetukuri RR, Lundgren A, Kim S, <strong>Kalyandurg PB</strong>, et al.</p>
+        <p class="j"><span>Plant Biotechnology Journal</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.1111/pbi.70339" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="rna biocontrol">
-      <div class="pub-year">2024</div>
+    <article class="pub" data-t="rna biocontrol">
+      <span class="y">2024</span>
       <div>
-        <div class="pub-title">RNA silencing is a key regulatory mechanism in the biocontrol fungus <em>Clonostachys rosea</em> and wheat interactions</div>
-        <div class="pub-journal">BMC Biology</div>
-        <div class="pub-authors">Piombo E, Vetukuri RR, Konakalla NC, <strong>Kalyandurg PB</strong>, Sundararajan P, et al.</div>
-        <div class="tags"><span class="t">RNA silencing</span><span class="t">Biocontrol</span><span class="t">Cross-kingdom RNAi</span><span class="t">miRNA</span></div>
-        <a class="doi" href="https://doi.org/10.1186/s12915-024-02014-9" target="_blank" rel="noopener">DOI: 10.1186/s12915-024-02014-9 ↗</a>
+        <h3><a href="https://doi.org/10.1186/s12915-024-02014-9" target="_blank" rel="noopener">RNA silencing is a key regulatory mechanism in the biocontrol fungus <em>Clonostachys rosea</em> and wheat interactions</a></h3>
+        <p class="au">Piombo E, Vetukuri RR, Konakalla NC, <strong>Kalyandurg PB</strong>, Sundararajan P, et al.</p>
+        <p class="j"><span>BMC Biology</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.1186/s12915-024-02014-9" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="biocontrol pathology">
-      <div class="pub-year">2023</div>
+    <article class="pub" data-t="biocontrol pathology">
+      <span class="y">2023</span>
       <div>
-        <div class="pub-title">Comparative transcriptome profiling provides insights into the growth-promotion activity of strain SLU99 in tomato and potato plants</div>
-        <div class="pub-journal">Frontiers in Plant Science</div>
-        <div class="pub-authors">Hanifah NASB, Ghadamgahi F, Ghosh S, Ortiz R, Whisson SC, Vetukuri RR, <strong>Kalyandurg PB</strong></div>
-        <div class="tags"><span class="t">PGPR</span><span class="t">Transcriptome</span><span class="t">Growth promotion</span></div>
-        <a class="doi" href="https://doi.org/10.3389/fpls.2023.1141692" target="_blank" rel="noopener">DOI: 10.3389/fpls.2023.1141692 ↗</a>
+        <h3><a href="https://doi.org/10.3389/fpls.2023.1141692" target="_blank" rel="noopener">Comparative transcriptome profiling provides insights into the growth-promotion activity of strain SLU99 in tomato and potato plants</a></h3>
+        <p class="au">Hanifah NASB, Ghadamgahi F, Ghosh S, Ortiz R, Whisson SC, Vetukuri RR, <strong>Kalyandurg PB</strong></p>
+        <p class="j"><span>Frontiers in Plant Science</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.3389/fpls.2023.1141692" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="pathology biocontrol">
-      <div class="pub-year">2023</div>
+    <article class="pub" data-t="pathology biocontrol">
+      <span class="y">2023</span>
       <div>
-        <div class="pub-title">Metabolic processes and biological macromolecules defined the positive effects of protein-rich biostimulants on sugar beet plant development</div>
-        <div class="pub-journal">International Journal of Molecular Sciences</div>
-        <div class="pub-authors">Jolayemi OL, Malik AH, Vetukuri RR, Saripella GV, <strong>Kalyandurg PB</strong>, et al.</div>
-        <div class="tags"><span class="t">Biostimulants</span><span class="t">Sugar beet</span><span class="t">Transcriptomics</span></div>
-        <a class="doi" href="https://doi.org/10.3390/ijms24119720" target="_blank" rel="noopener">DOI: 10.3390/ijms24119720 ↗</a>
+        <h3><a href="https://doi.org/10.3390/ijms24119720" target="_blank" rel="noopener">Metabolic processes and biological macromolecules defined the positive effects of protein-rich biostimulants on sugar beet plant development</a></h3>
+        <p class="au">Jolayemi OL, Malik AH, Vetukuri RR, Saripella GV, <strong>Kalyandurg PB</strong>, et al.</p>
+        <p class="j"><span>International Journal of Molecular Sciences</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.3390/ijms24119720" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="biocontrol pathology">
-      <div class="pub-year">2022</div>
+    <article class="pub" data-t="biocontrol pathology">
+      <span class="y">2022</span>
       <div>
-        <div class="pub-title">Plant growth-promoting activity of FG106 and its ability to act as a biocontrol agent against potato, tomato and taro pathogens</div>
-        <div class="pub-journal">Biology</div>
-        <div class="pub-authors">Ghadamgahi F, Tarighi S, Taheri P, Saripella GV, Anzalone A, <strong>Kalyandurg PB</strong>, et al.</div>
-        <div class="tags"><span class="t">Biocontrol</span><span class="t">PGPR</span><span class="t">Potato</span><span class="t">Tomato</span></div>
-        <a class="doi" href="https://doi.org/10.3390/biology11010140" target="_blank" rel="noopener">DOI: 10.3390/biology11010140 ↗</a>
+        <h3><a href="https://doi.org/10.3390/biology11010140" target="_blank" rel="noopener">Plant growth-promoting activity of FG106 and its ability to act as a biocontrol agent against potato, tomato and taro pathogens</a></h3>
+        <p class="au">Ghadamgahi F, Tarighi S, Taheri P, Saripella GV, Anzalone A, <strong>Kalyandurg PB</strong>, et al.</p>
+        <p class="j"><span>Biology</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.3390/biology11010140" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="rna pathology">
-      <div class="pub-year">2022</div>
+    <article class="pub" data-t="rna pathology">
+      <span class="y">2022</span>
       <div>
-        <div class="pub-title">Spray-induced gene silencing to study gene function in <em>Phytophthora</em> <span class="chapter">[Book chapter]</span></div>
-        <div class="pub-journal">Methods in Molecular Biology, Vol. 2536</div>
-        <div class="pub-authors">Sundararajan P, <strong>Kalyandurg PB</strong>, Liu Q, Chawade A, Whisson SC, Vetukuri RR</div>
-        <div class="tags"><span class="t">RNAi</span><span class="t">Phytophthora</span><span class="t">Book chapter</span></div>
-        <a class="doi" href="https://doi.org/10.1007/978-1-0716-2517-0_27" target="_blank" rel="noopener">DOI: 10.1007/978-1-0716-2517-0_27 ↗</a>
+        <h3><a href="https://doi.org/10.1007/978-1-0716-2517-0_27" target="_blank" rel="noopener">Spray-induced gene silencing to study gene function in <em>Phytophthora</em></a></h3>
+        <p class="au">Sundararajan P, <strong>Kalyandurg PB</strong>, Liu Q, Chawade A, Whisson SC, Vetukuri RR</p>
+        <p class="j"><span>Methods in Molecular Biology, Vol. 2536</span><i class="ch">Book chapter</i></p>
       </div>
+      <a class="a" href="https://doi.org/10.1007/978-1-0716-2517-0_27" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="pathology biocontrol">
-      <div class="pub-year">2022</div>
+    <article class="pub" data-t="pathology biocontrol">
+      <span class="y">2022</span>
       <div>
-        <div class="pub-title">A detached-leaf assay for rapidly screening plant pathogen and biological control agents <span class="chapter">[Book chapter]</span></div>
-        <div class="pub-journal">Methods in Molecular Biology, Vol. 2536</div>
-        <div class="pub-authors">Macan GPF, Khalil S, <strong>Kalyandurg PB</strong>, Pareek N, Vetukuri RR</div>
-        <div class="tags"><span class="t">Biocontrol screening</span><span class="t">Strawberry</span><span class="t">Book chapter</span></div>
-        <a class="doi" href="https://doi.org/10.1007/978-1-0716-2517-0_26" target="_blank" rel="noopener">DOI: 10.1007/978-1-0716-2517-0_26 ↗</a>
+        <h3><a href="https://doi.org/10.1007/978-1-0716-2517-0_26" target="_blank" rel="noopener">A detached-leaf assay for rapidly screening plant pathogen and biological control agents</a></h3>
+        <p class="au">Macan GPF, Khalil S, <strong>Kalyandurg PB</strong>, Pareek N, Vetukuri RR</p>
+        <p class="j"><span>Methods in Molecular Biology, Vol. 2536</span><i class="ch">Book chapter</i></p>
       </div>
+      <a class="a" href="https://doi.org/10.1007/978-1-0716-2517-0_26" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub first reveal" data-t="rna pathology">
-      <div class="pub-year">2021</div>
+    <article class="pub" data-t="rna pathology">
+      <span class="y">2021</span>
       <div>
-        <div class="pub-title">Spray-induced gene silencing as a potential tool to control potato late blight disease <span class="badge">First author · Landmark</span></div>
-        <div class="pub-journal">Phytopathology</div>
-        <div class="pub-authors"><strong>Kalyandurg PB</strong>, Sundararajan P, Dubey M, Ghadamgahi F, Zahid MA, Whisson SC, Vetukuri RR</div>
-        <div class="tags"><span class="t">SIGS</span><span class="t">Phytophthora infestans</span><span class="t">Potato late blight</span><span class="t">Disease control</span></div>
+        <h3><a href="https://doi.org/10.1094/PHYTO-02-21-0054-SC" target="_blank" rel="noopener">Spray-induced gene silencing as a potential tool to control potato late blight disease</a></h3>
+        <p class="au"><strong>Kalyandurg PB</strong>, Sundararajan P, Dubey M, Ghadamgahi F, Zahid MA, Whisson SC, Vetukuri RR</p>
+        <p class="j"><span>Phytopathology</span><i>First author</i></p>
         <p class="note">First demonstration of RNA-based biological protection of plants against <em>Phytophthora infestans</em>, a milestone for sustainable crop protection.</p>
-        <a class="doi" href="https://doi.org/10.1094/PHYTO-02-21-0054-SC" target="_blank" rel="noopener">DOI: 10.1094/PHYTO-02-21-0054-SC ↗</a>
       </div>
+      <a class="a" href="https://doi.org/10.1094/PHYTO-02-21-0054-SC" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="rna biocontrol">
-      <div class="pub-year">2021</div>
+    <article class="pub" data-t="rna biocontrol">
+      <span class="y">2021</span>
       <div>
-        <div class="pub-title">Role of Dicer-dependent RNA interference in regulating mycoparasitic interactions</div>
-        <div class="pub-journal">Microbiology Spectrum</div>
-        <div class="pub-authors">Piombo E, Vetukuri RR, Broberg A, <strong>Kalyandurg PB</strong>, Kushwaha S, et al.</div>
-        <div class="tags"><span class="t">RNAi</span><span class="t">Mycoparasitism</span><span class="t">sRNA</span></div>
-        <a class="doi" href="https://doi.org/10.1128/Spectrum.01099-21" target="_blank" rel="noopener">DOI: 10.1128/Spectrum.01099-21 ↗</a>
+        <h3><a href="https://doi.org/10.1128/Spectrum.01099-21" target="_blank" rel="noopener">Role of Dicer-dependent RNA interference in regulating mycoparasitic interactions</a></h3>
+        <p class="au">Piombo E, Vetukuri RR, Broberg A, <strong>Kalyandurg PB</strong>, Kushwaha S, et al.</p>
+        <p class="j"><span>Microbiology Spectrum</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.1128/Spectrum.01099-21" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="rna virology">
-      <div class="pub-year">2020</div>
+    <article class="pub" data-t="rna virology">
+      <span class="y">2020</span>
       <div>
-        <div class="pub-title">Effect of RNA silencing suppression activity of chrysanthemum virus B p12 protein on small RNA species</div>
-        <div class="pub-journal">Archives of Virology</div>
-        <div class="pub-authors">Vetukuri RR, <strong>Kalyandurg PB</strong>, Saripella GV, Sen D, et al.</div>
-        <div class="tags"><span class="t">RNA silencing</span><span class="t">Plant virus</span><span class="t">sRNA</span></div>
-        <a class="doi" href="https://doi.org/10.1007/s00705-020-04832-y" target="_blank" rel="noopener">DOI: 10.1007/s00705-020-04832-y ↗</a>
+        <h3><a href="https://doi.org/10.1007/s00705-020-04832-y" target="_blank" rel="noopener">Effect of RNA silencing suppression activity of chrysanthemum virus B p12 protein on small RNA species</a></h3>
+        <p class="au">Vetukuri RR, <strong>Kalyandurg PB</strong>, Saripella GV, Sen D, et al.</p>
+        <p class="j"><span>Archives of Virology</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.1007/s00705-020-04832-y" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub first reveal" data-t="rna virology">
-      <div class="pub-year">2019</div>
+    <article class="pub" data-t="rna virology">
+      <span class="y">2019</span>
       <div>
-        <div class="pub-title">Efficient RNA silencing suppression activity of Potato mop-top virus 8K protein is driven by variability and positive selection <span class="badge">First author</span></div>
-        <div class="pub-journal">Virology</div>
-        <div class="pub-authors"><strong>Kalyandurg PB</strong>, Tahmasebi A, Vetukuri RR, Kushwaha SK, et al.</div>
-        <div class="tags"><span class="t">PMTV</span><span class="t">RNA silencing</span><span class="t">Viral suppressor</span><span class="t">Positive selection</span></div>
-        <a class="doi" href="https://doi.org/10.1016/j.virol.2019.06.018" target="_blank" rel="noopener">DOI: 10.1016/j.virol.2019.06.018 ↗</a>
+        <h3><a href="https://doi.org/10.1016/j.virol.2019.06.018" target="_blank" rel="noopener">Efficient RNA silencing suppression activity of Potato mop-top virus 8K protein is driven by variability and positive selection</a></h3>
+        <p class="au"><strong>Kalyandurg PB</strong>, Tahmasebi A, Vetukuri RR, Kushwaha SK, et al.</p>
+        <p class="j"><span>Virology</span><i>First author</i></p>
       </div>
+      <a class="a" href="https://doi.org/10.1016/j.virol.2019.06.018" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub reveal" data-t="virology pathology">
-      <div class="pub-year">2018</div>
+    <article class="pub" data-t="virology pathology">
+      <span class="y">2018</span>
       <div>
-        <div class="pub-title">Potato mop-top virus co-opts the stress sensor HIPP26 for long-distance movement</div>
-        <div class="pub-journal">Plant Physiology</div>
-        <div class="pub-authors">Cowan GH, Roberts AG, Jones S, Kumar P, <strong>Kalyandurg PB</strong>, Gil JF, Savenkov EI, et al.</div>
-        <div class="tags"><span class="t">PMTV</span><span class="t">HIPP26</span><span class="t">Virus movement</span></div>
-        <a class="doi" href="https://doi.org/10.1104/pp.17.01698" target="_blank" rel="noopener">DOI: 10.1104/pp.17.01698 ↗</a>
+        <h3><a href="https://doi.org/10.1104/pp.17.01698" target="_blank" rel="noopener">Potato mop-top virus co-opts the stress sensor HIPP26 for long-distance movement</a></h3>
+        <p class="au">Cowan GH, Roberts AG, Jones S, Kumar P, <strong>Kalyandurg PB</strong>, Gil JF, Savenkov EI, et al.</p>
+        <p class="j"><span>Plant Physiology</span></p>
       </div>
+      <a class="a" href="https://doi.org/10.1104/pp.17.01698" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
-
-    <article class="pub first reveal" data-t="virology pathology">
-      <div class="pub-year">2017</div>
+    <article class="pub" data-t="virology pathology">
+      <span class="y">2017</span>
       <div>
-        <div class="pub-title">Molecular and pathobiological characterisation of 61 Potato mop-top virus full-length cDNAs reveals great variability, novel genotypes and evidence for recombination <span class="badge">First author</span></div>
-        <div class="pub-journal">Molecular Plant Pathology</div>
-        <div class="pub-authors"><strong>Kalyandurg P</strong>, Gil JF, Lukhovitskaya NI, Flores B, Müller G, et al.</div>
-        <div class="tags"><span class="t">PMTV</span><span class="t">Genetic diversity</span><span class="t">Recombination</span><span class="t">Phylogenetics</span></div>
-        <a class="doi" href="https://doi.org/10.1111/mpp.12552" target="_blank" rel="noopener">DOI: 10.1111/mpp.12552 ↗</a>
+        <h3><a href="https://doi.org/10.1111/mpp.12552" target="_blank" rel="noopener">Molecular and pathobiological characterisation of 61 Potato mop-top virus full-length cDNAs reveals great variability, novel genotypes and evidence for recombination</a></h3>
+        <p class="au"><strong>Kalyandurg P</strong>, Gil JF, Lukhovitskaya NI, Flores B, Müller G, et al.</p>
+        <p class="j"><span>Molecular Plant Pathology</span><i>First author</i></p>
       </div>
+      <a class="a" href="https://doi.org/10.1111/mpp.12552" target="_blank" rel="noopener" aria-label="Open paper (DOI)">↗</a>
     </article>
 
-  </div>
-
-  <div class="scholar">
-    This list reflects peer-reviewed work indexed in public databases. For the complete, up-to-date record including reviews and citation metrics, see
-    <a href="https://scholar.google.com/citations?user=WvfE15YAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>.
-  </div>
+  <p class="scholar">This list reflects peer-reviewed work indexed in public databases. For the complete, up-to-date record including reviews and citation metrics, see <a href="https://scholar.google.com/citations?user=WvfE15YAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>.</p>
 </section>
+</main>
 
 <footer>
-  <div class="footer-name">Dr. Pruthvi Kalyandurg, PhD</div>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="index.html#contact">Contact</a>
-  </div>
-  <div class="footer-copy">© <span id="year"></span> Pruthvi Kalyandurg · Uppsala, Sweden</div>
+  <span>© <span id="yr">2026</span> Dr. Pruthvi Kalyandurg, PhD · Uppsala, Sweden</span>
+  <span><a href="index.html">Home</a><a href="index.html#contact">Contact</a><a href="mailto:hello@drpruthvi.com">hello@drpruthvi.com</a></span>
 </footer>
 
 <script>
 (function(){
-  const root=document.documentElement,btn=document.getElementById('theme-toggle');
-  const init=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  root.setAttribute('data-theme',init);btn.textContent=init==='dark'?'☀':'☾';
-  btn.onclick=()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);btn.textContent=n==='dark'?'☀':'☾';localStorage.setItem('theme',n)};
+var root=document.documentElement,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var mb=$('#menu'),sheet=$('#sheet');
+function menu(o){sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''}
+mb.addEventListener('click',function(){menu(!sheet.classList.contains('open'))});
+$$('#sheet a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+$('#yr').textContent=new Date().getFullYear();
+requestAnimationFrame(function(){requestAnimationFrame(function(){$('#head').classList.add('on')})});
+var pubs=$$('.pub'),btns=$$('.fbtn'),count=$('#count');
+function apply(f){
+  var n=0,last='';
+  pubs.forEach(function(p){
+    var on=f==='all'||p.getAttribute('data-t').split(' ').indexOf(f)>-1;p.hidden=!on;
+    if(on){n++;var y=p.querySelector('.y').textContent;p.classList.toggle('same',y===last);last=y}
+  });
+  count.textContent=n+' of '+pubs.length;
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===f)});
+}
+btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'))})});
+apply('all');
+var nav=$('.nav'),ly=scrollY;
+addEventListener('scroll',function(){var y=scrollY;if(sheet.classList.contains('open'))return;nav.classList.toggle('up',y>ly&&y>300);ly=y},{passive:true});
 })();
-(function(){
-  const b=document.getElementById('burger'),l=document.getElementById('navlinks');
-  b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
-  l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-(function(){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-})();
-document.querySelectorAll('.fbtn').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const f=btn.dataset.f;
-  document.querySelectorAll('.pub').forEach(p=>p.classList.toggle('hidden',!(f==='all'||p.dataset.t.includes(f))));
-}));
 </script>
 </body>
 </html>

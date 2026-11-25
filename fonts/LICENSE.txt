@@ -1,0 +1,6 @@
+Schibsted Grotesk is self-hosted here so the site makes no third-party requests.
+It is licensed under the SIL Open Font License 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+Source: https://github.com/schibsted/schibsted-grotesk
+
+Aptos is not in this folder. It is a Microsoft system font and is used only where the visitor already has it installed.

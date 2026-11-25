@@ -1,814 +1,821 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Pruthvi Kalyandurg, PhD · Molecular Biologist & Founder</title>
-<meta name="description" content="Molecular biologist and biotech founder working across agricultural biotechnology, plant and pathogen biology, and translational science, taking fundamental biology from the lab to the field.">
-<meta name="theme-color" content="#faf8f4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Molecular biologist and founder in Uppsala. I spent years studying how plants get sick and how they fight back, and I now build with biology instead of toxic chemicals.">
+<link rel="canonical" href="https://drpruthvi.com/">
+<meta property="og:title" content="Dr. Pruthvi Kalyandurg, PhD">
+<meta property="og:description" content="Molecular biologist, founder and photographer in Uppsala.">
+<meta property="og:image" content="https://drpruthvi.com/images/pruthvi.jpg">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light">
+<script>
+(function(){document.documentElement.classList.add('js')})();
+</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/schibsted-grotesk.woff2" crossorigin>
+<link rel="preload" as="image" href="images/web/channel-green.jpg">
 <style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/schibsted-grotesk.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:italic;font-weight:400 900;font-display:swap;src:url('fonts/schibsted-grotesk-italic.woff2') format('woff2')}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:#faf8f4; --bg2:#f0ebe2; --bg3:#e8e1d6;
-  --line:rgba(28,26,23,0.12); --line2:rgba(28,26,23,0.05);
-  --text:#1c1a17; --muted:rgba(28,26,23,0.56); --faint:rgba(28,26,23,0.32);
-  --accent:#8a6120; --accent-soft:rgba(138,97,32,0.12); --pair:#4e8c60;
-  --canvas:#f5f0e8;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --maxw:1180px;
+  --paper:#f1f0ea; --paper2:#e6e5dd; --ink:#0f120f; --mute:#5a6058; --rule:rgba(15,18,15,.16);
+  --gfp:#0a7a3e; --cy3:#c93622;
+  --night:#070907; --night-ink:#eef0e8; --night-mute:#9aa197; --glow:#5fe08c; --ember:#ff6f58;
+  --display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --text:Aptos,'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;
+  --mono:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --ease:cubic-bezier(.2,.7,.1,1);
 }
-[data-theme="dark"]{
-  --bg:#0c0b0f; --bg2:#131217; --bg3:#17161c;
-  --line:rgba(240,236,227,0.14); --line2:rgba(240,236,227,0.05);
-  --text:#f0ece3; --muted:rgba(240,236,227,0.60); --faint:rgba(240,236,227,0.30);
-  --accent:#d4aa60; --accent-soft:rgba(212,170,96,0.14); --pair:#6faa86;
-  --canvas:#0c0b0f;
-}
-
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg); color:var(--text);
-  font-family:var(--sans); font-weight:300; line-height:1.7;
-  overflow-x:hidden; transition:background .5s ease, color .5s ease;
-}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
 a{color:inherit}
-::selection{background:var(--accent-soft)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gfp);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gfp);outline-offset:3px}
+.mono{font-family:var(--mono);font-weight:500;font-size:.86rem;font-weight:500;letter-spacing:.01em;line-height:1.45}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:300;font-family:var(--mono);font-weight:500;font-size:.86rem}
+.skip:focus{left:0}
 
-/* ── NAV ─────────────────────────────────────────── */
-nav{
-  position:fixed; top:0; left:0; right:0; z-index:100;
-  padding:1.4rem clamp(1.5rem,4vw,3rem);
-  display:flex; justify-content:space-between; align-items:center;
-}
-nav::before{
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(to bottom,var(--bg) 30%,transparent);
-  opacity:.92; pointer-events:none; transition:background .5s ease;
-}
-.nav-logo{
-  font-size:.78rem; font-weight:500; letter-spacing:.1em;
-  text-transform:uppercase; text-decoration:none; color:var(--text);
-  position:relative; z-index:1;
-}
-.nav-right{display:flex; align-items:center; gap:clamp(1.2rem,3vw,2.4rem); position:relative; z-index:1}
-.nav-links{display:flex; gap:2.2rem; list-style:none}
-.nav-links a{
-  font-size:.75rem; letter-spacing:.09em; text-transform:uppercase;
-  color:var(--muted); text-decoration:none; transition:color .2s;
-}
-.nav-links a:hover{color:var(--text)}
-.theme-toggle{
-  background:none; border:1px solid var(--line); color:var(--muted);
-  width:34px; height:34px; border-radius:50%; cursor:pointer;
-  display:grid; place-items:center; transition:color .2s,border-color .2s;
-  font-size:.9rem; line-height:1;
-}
-.theme-toggle:hover{color:var(--text); border-color:var(--accent)}
-.nav-burger{display:none; background:none; border:none; cursor:pointer; flex-direction:column; gap:5px; padding:4px}
-.nav-burger span{width:22px; height:1.5px; background:var(--text); transition:.3s}
+/* ── nav ── */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav{transition:transform .45s var(--ease)}
+.nav.up{transform:translateY(-110%)}
+.nav-name{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.02em;text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a,.nav-btn{font-family:var(--mono);font-weight:500;font-size:.8rem;text-decoration:none;position:relative;padding:.3rem 0}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;gap:1.4rem;align-items:center}
+.nav-btn{border:1px solid currentColor;border-radius:99px;padding:.28rem .7rem}
+.menu-btn{display:none}
+.sheet{position:fixed;inset:0;z-index:90;background:var(--night);color:var(--night-ink);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:.2rem;transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet a{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,11vw,4rem);line-height:1.1;text-decoration:none;letter-spacing:-.03em}
 
-/* ── HERO ─────────────────────────────────────────── */
-.hero{
-  position:relative; min-height:100vh; display:flex; align-items:flex-end;
-  overflow:hidden; background:var(--canvas); transition:background .5s ease;
-}
-.hero-bg{position:absolute; inset:0; background:center/cover no-repeat; opacity:.5; z-index:0}
-[data-theme="dark"] .hero-bg{opacity:.34}
-#hero-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0}
-.hero-veil{
-  position:absolute; inset:0; pointer-events:none; z-index:1;
-  background:linear-gradient(to bottom,transparent 35%,var(--bg) 100%);
-}
-.hero-inner{
-  position:relative; z-index:2; width:100%; max-width:var(--maxw);
-  margin:0 auto; padding:0 clamp(1.5rem,4vw,3rem) clamp(4rem,8vh,6.5rem);
-}
-.hero-label{
-  font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--accent); margin-bottom:1.6rem;
-  display:flex; align-items:center; gap:.75rem;
-}
-.hero-label::before{content:''; width:2rem; height:1px; background:var(--accent)}
-.hero-title{
-  font-family:var(--serif); font-weight:400;
-  font-size:clamp(2.6rem,6.6vw,6rem); line-height:1.04;
-  letter-spacing:-.02em; max-width:16ch; margin-bottom:1.8rem;
-}
-.hero-title em{font-style:italic; color:var(--accent)}
-.hero-sub{
-  font-size:clamp(1rem,1.4vw,1.12rem); color:var(--muted);
-  max-width:52ch; line-height:1.8; margin-bottom:2.6rem;
-}
-.cta-row{display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
-.btn{
-  font-size:.74rem; letter-spacing:.11em; text-transform:uppercase;
-  text-decoration:none; padding:.9rem 1.8rem; transition:.25s; display:inline-block;
-}
-.btn-primary{background:var(--text); color:var(--bg); border:1px solid var(--text)}
-.btn-primary:hover{background:transparent; color:var(--text)}
-.btn-ghost{border:1px solid var(--line); color:var(--muted)}
-.btn-ghost:hover{color:var(--text); border-color:var(--accent)}
-.hero-meta{
-  position:absolute; bottom:clamp(2rem,4vh,3rem); right:clamp(1.5rem,4vw,3rem);
-  z-index:2; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--faint); writing-mode:vertical-rl;
-}
+/* ── hero ── */
+.hero{position:relative;min-height:100svh;background:var(--night);color:var(--night-ink);display:flex;align-items:flex-end;overflow:hidden}
+.stage{position:absolute;top:0;right:0;bottom:0;width:46vw;cursor:none;touch-action:pan-y;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.stage{--r:175px;--m:1.22}
+.stage .ch-a{filter:brightness(1.75) contrast(1.08) saturate(1.25)}
+.stage .ch-b{clip-path:circle(calc(var(--r)/var(--m)) at var(--x,62%) var(--y,40%));transform-origin:var(--x,62%) var(--y,40%);transform:scale(var(--m));filter:saturate(1.15) brightness(1.08)}
+.stage::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0,rgba(7,9,7,0) 22%),linear-gradient(0deg,rgba(7,9,7,.7) 0,rgba(7,9,7,0) 22%);pointer-events:none}
+.ring{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:2;will-change:transform;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 46px 4px var(--halo,rgba(255,90,170,.5)),inset 0 0 30px rgba(0,0,0,.35);transition:box-shadow .5s}
+.ring::before,.ring::after{content:'';position:absolute;background:#fff}
+.ring::before{left:50%;top:-12px;width:1.5px;height:12px}
+.ring::after{left:50%;bottom:-12px;width:1.5px;height:12px}
+.fig{position:absolute;right:var(--pad);bottom:1.4rem;z-index:3;color:var(--night-mute);text-align:right;max-width:30ch;pointer-events:none}
+.hero-in{position:relative;z-index:4;width:100%;padding:8rem var(--pad) clamp(2.5rem,7vh,5rem);pointer-events:none}
+.hero-in a{pointer-events:auto}
+.role{color:var(--glow);margin-bottom:1.6rem}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(2.5rem,6.3vw,6.8rem);line-height:.96;letter-spacing:-.035em;max-width:13ch;text-wrap:balance}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w > span{display:inline-block}
+.js .hero h1 .w > span{transform:translateY(105%);transition:transform .9s var(--ease)}
+.js .hero.on h1 .w > span{transform:none}
+.hero h1 .g{color:var(--glow)}
+.lede{font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.5;max-width:40ch;margin-top:2rem;color:#cfd3c8}
+.go{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.go a{font-family:var(--mono);font-weight:600;font-size:.9rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.3rem;display:inline-flex;gap:.7rem;transition:gap .3s var(--ease),color .2s}
+.go a:hover{gap:1.2rem;color:var(--glow)}
+.js .lede,.js .go,.js .role{opacity:0;transform:translateY(14px);transition:opacity .8s .5s,transform .8s .5s var(--ease)}
+.js .hero.on .lede,.js .hero.on .go,.js .hero.on .role{opacity:1;transform:none}
 
-/* ── MARQUEE ───────────────────────────────────────── */
-.marquee{
-  overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  background:var(--bg2); padding:1rem 0; transition:background .5s ease;
-}
-.marquee-track{display:flex; width:max-content; animation:scroll 38s linear infinite}
-.marquee-item{
-  white-space:nowrap; font-family:var(--serif); font-style:italic;
-  font-size:1.02rem; color:var(--muted); padding:0 1.6rem;
-}
-.marquee-item b{color:var(--accent); font-weight:400; margin-left:1.6rem}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ── shared ── */
+section{position:relative}
+.wrap{max-width:1360px;margin:0 auto;padding:clamp(4.5rem,11vh,9rem) var(--pad)}
+.label{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute);display:block;margin-bottom:1.6rem}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,4.2vw,4rem);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-r].in{opacity:1;transform:none}
+.js [data-clip] img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 1.1s var(--ease),transform 1.6s var(--ease)}
+.js [data-clip].in img{clip-path:inset(0);transform:none}
+.js .col [data-clip].in:hover img{transform:scale(1.05)}
 
-/* ── SECTION SCAFFOLD ──────────────────────────────── */
-.wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(5rem,11vh,9rem) clamp(1.5rem,4vw,3rem)}
-.wrap-narrow{max-width:760px}
-.tag{
-  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--accent); display:flex; align-items:center; gap:.9rem; margin-bottom:2.4rem;
-}
-.tag::before{content:''; width:1.4rem; height:1px; background:var(--accent)}
-.divider{border:none; border-top:1px solid var(--line); max-width:var(--maxw); margin:0 auto}
-.alt{background:var(--bg2); transition:background .5s ease}
+/* ── about ── */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.portrait{position:sticky;top:5.5rem}
+.portrait figure{overflow:hidden}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% 30%}
+.portrait figcaption{margin-top:.7rem;color:var(--mute)}
+.eyepiece{position:absolute;right:-1.6rem;bottom:1.2rem;width:clamp(96px,11vw,168px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--paper);transition:border-color .4s}
+.eyepiece img{width:100%;height:100%;object-fit:cover;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{margin-bottom:2.4rem;max-width:15ch}
+.about p{max-width:58ch;margin-bottom:1.25rem;color:var(--ink)}
+.about p:first-of-type{font-size:1.32em;line-height:1.42}
 
-/* ── ABOUT ─────────────────────────────────────────── */
-.about h2{
-  font-family:var(--serif); font-weight:400; letter-spacing:-.01em;
-  font-size:clamp(1.7rem,3.6vw,2.9rem); line-height:1.18; margin-bottom:2rem; max-width:20ch;
-}
-.about h2 em{font-style:italic; color:var(--accent)}
-.about p{font-size:1.02rem; color:var(--muted); line-height:1.9; max-width:60ch; margin-bottom:1.2rem}
-.stats{display:flex; flex-wrap:nowrap; gap:clamp(.7rem,3vw,2.4rem); margin-top:3rem; padding-top:2.2rem; border-top:1px solid var(--line); justify-content:space-between}
-.stat-label{white-space:nowrap}
-.stat-num{font-family:var(--serif); font-size:clamp(2rem,3.5vw,2.6rem); line-height:1; color:var(--text)}
-.stat-label{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:.6rem}
-
-/* ── RESEARCH THEMES ───────────────────────────────── */
-.theme-head{
-  font-family:var(--serif); font-weight:400; letter-spacing:-.01em;
-  font-size:clamp(1.6rem,3vw,2.5rem); line-height:1.2; max-width:18ch; margin-bottom:4.5rem;
-}
-.theme-head em{font-style:italic; color:var(--accent)}
-.theme-row{
-  display:grid; grid-template-columns:7rem 1fr; gap:clamp(1.5rem,4vw,4rem);
-  padding:3.4rem 0; border-top:1px solid var(--line); align-items:start;
-}
-.theme-row:last-child{border-bottom:1px solid var(--line)}
-.theme-num{font-family:var(--serif); font-size:2.4rem; color:var(--accent-soft); line-height:1}
-.theme-kicker{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem}
-.theme-title{font-family:var(--serif); font-weight:400; font-size:clamp(1.35rem,2.4vw,2rem); line-height:1.22; letter-spacing:-.01em; margin-bottom:1.1rem}
-.theme-title em{font-style:italic; color:var(--accent)}
-.theme-desc{font-size:.97rem; color:var(--muted); line-height:1.85; max-width:56ch}
-
-/* ── EDUCATION / DNA (scroll-driven) ───────────────── */
-.edu{position:relative}
-.edu-scroll{position:relative}
-.edu-sticky{
-  position:sticky; top:0; min-height:100vh;
-  display:grid; grid-template-columns:minmax(280px,420px) 1fr;
-  gap:clamp(2rem,5vw,5rem); align-items:center;
-  max-width:var(--maxw); margin:0 auto; padding:2rem clamp(1.5rem,4vw,3rem);
-}
-.edu-stage{position:relative; aspect-ratio:1/1.1; width:100%}
-#dna-canvas{position:absolute; inset:0; width:100%; height:100%; cursor:pointer}
-.edu-panel{position:relative}
-.edu-hint{margin-top:1.6rem; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
-.edu-year{font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; display:flex; gap:.8rem; align-items:center}
-.edu-year::before{content:''; width:1.4rem; height:1px; background:var(--accent)}
-.edu-degree{font-family:var(--serif); font-weight:400; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.18; letter-spacing:-.01em; margin-bottom:.8rem}
-.edu-degree em{font-style:italic; color:var(--accent)}
-.edu-org{font-size:.95rem; color:var(--text); margin-bottom:1.4rem; opacity:.85}
-.edu-detail{font-size:.95rem; color:var(--muted); line-height:1.85; max-width:50ch}
-.edu-detail em{font-style:italic; color:var(--text); opacity:.8}
-.edu-fade{transition:opacity .45s ease, transform .45s ease}
-.edu-controls{display:flex; align-items:center; gap:1.4rem; margin-top:2.4rem}
-.edu-dots{display:flex; gap:.7rem}
-.edu-dot{
-  width:9px; height:9px; border-radius:50%; border:1px solid var(--accent);
-  background:transparent; cursor:pointer; padding:0; transition:.25s;
-}
-.edu-dot[aria-selected="true"]{background:var(--accent); transform:scale(1.25)}
-.edu-arrows{display:flex; gap:.5rem; margin-left:auto}
-.edu-arrow{
-  width:40px; height:40px; border:1px solid var(--line); background:none;
-  color:var(--muted); cursor:pointer; border-radius:50%; transition:.2s; font-size:1rem;
-}
-.edu-arrow:hover{color:var(--text); border-color:var(--accent)}
-.edu .wrap,.edu .edu-scroll{position:relative; z-index:2}
-.edu .venture-bg{opacity:.38; filter:url(#sharpen)}
-[data-theme="dark"] .edu .venture-bg{opacity:.22}
-
-/* ── PREVIEW (pubs / venture) ──────────────────────── */
-.preview-head{font-family:var(--serif); font-weight:400; font-size:clamp(1.7rem,3.4vw,2.7rem); line-height:1.2; letter-spacing:-.01em; max-width:16ch; margin-bottom:1.4rem}
-.preview-head em{font-style:italic; color:var(--accent)}
-.preview-sub{font-size:1rem; color:var(--muted); line-height:1.85; max-width:54ch; margin-bottom:3.2rem}
-.feat-item{display:grid; grid-template-columns:4.5rem 1fr; gap:clamp(1rem,3vw,2.4rem); padding:2rem 0; border-top:1px solid var(--line); text-decoration:none}
-.feat-item:last-of-type{border-bottom:1px solid var(--line)}
-.feat-year{font-family:var(--serif); font-style:italic; font-size:.9rem; color:var(--accent); padding-top:.15rem}
-.feat-title{font-family:var(--serif); font-size:1.05rem; line-height:1.4; color:var(--text); margin-bottom:.4rem; transition:color .2s}
-.feat-item:hover .feat-title{color:var(--accent)}
-.feat-meta{font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
-.feat-badge{display:inline-block; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent-soft); padding:.15rem .55rem; margin-left:.6rem; vertical-align:middle}
-.more-link{display:inline-flex; align-items:center; gap:.6rem; margin-top:2.6rem; font-size:.76rem; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:gap .25s}
-.more-link:hover{gap:1.1rem}
-
-/* ── VENTURE (full-bleed image) ────────────────────── */
-.venture{position:relative; overflow:hidden}
-.venture-bg{position:absolute; inset:0; background:var(--bg3) center/cover no-repeat; opacity:.5}
-[data-theme="dark"] .venture-bg{opacity:.32}
-.venture-veil{position:absolute; inset:0; background:linear-gradient(110deg,var(--bg) 32%,transparent 95%)}
-.venture .wrap{position:relative; z-index:2}
-.venture-stealth{font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:1.6rem}
-
-/* ── MICROSCOPY BAND ───────────────────────────────── */
-#photos .preview-sub{margin-bottom:0}
-#photos .wrap{padding-bottom:0}
-.about-grid{display:grid; grid-template-columns:minmax(220px,340px) 1fr; gap:clamp(2rem,5vw,4.5rem); align-items:center; max-width:1100px}
-.about-photo{margin:0; border-radius:6px; overflow:hidden; aspect-ratio:1/1}
-.about-photo img{width:100%; height:100%; object-fit:cover; display:block}
-@media (max-width:760px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:320px}}
-.photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:0 clamp(16px,4vw,48px); max-width:1280px; margin:2.4rem auto 0}
-.photo-grid figure{margin:0; overflow:hidden; aspect-ratio:3/2; border-radius:4px}
-.photo-grid img{width:100%; height:100%; object-fit:cover; display:block}
-@media (max-width:640px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
-.scope-band{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); width:100%; overflow:hidden}
-.scope-band figure{margin:0; overflow:hidden; height:clamp(170px,30vh,330px)}
-.scope-band img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) brightness(.96); transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease; will-change:transform}
-.scope-band figure:hover img{transform:scale(1.07); filter:saturate(1.12) brightness(1.02)}
-@media(max-width:880px){.scope-band{grid-template-columns:repeat(2,1fr)}}
-
-/* ── APPROACH ──────────────────────────────────────── */
-.approach-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:0; margin-top:1rem; border-top:1px solid var(--line)}
-.approach-cell{padding:2.8rem 2.4rem 2.8rem 0; border-bottom:1px solid var(--line)}
-.approach-cell:nth-child(odd){padding-right:clamp(2rem,5vw,4rem)}
-.approach-cell:nth-child(even){padding-left:clamp(2rem,5vw,4rem); border-left:1px solid var(--line)}
-.approach-idx{font-family:var(--serif); font-style:italic; font-size:.9rem; color:var(--accent); margin-bottom:1rem}
-.approach-title{font-family:var(--serif); font-weight:400; font-size:1.3rem; line-height:1.3; margin-bottom:.9rem}
-.approach-text{font-size:.94rem; color:var(--muted); line-height:1.85}
-
-/* ── CONTACT ───────────────────────────────────────── */
-.contact{text-align:center}
-.contact h2{font-family:var(--serif); font-weight:400; font-size:clamp(2.6rem,8vw,6rem); line-height:1; letter-spacing:-.03em; margin-bottom:2rem}
-.contact h2 em{font-style:italic; color:var(--accent)}
-.contact-links{display:flex; flex-wrap:wrap; gap:.6rem 2.2rem; justify-content:center; font-size:.82rem; letter-spacing:.05em}
-.contact-links a{color:var(--muted); text-decoration:none; transition:color .2s; border-bottom:1px solid transparent; padding-bottom:2px}
-.contact-links a:hover{color:var(--accent); border-bottom-color:var(--accent)}
-
-/* ── FOOTER ────────────────────────────────────────── */
-footer{border-top:1px solid var(--line); padding:2.4rem clamp(1.5rem,4vw,3rem); display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap}
-.footer-name{font-family:var(--serif); font-style:italic; font-size:.9rem; color:var(--muted)}
-.footer-links{display:flex; gap:1.8rem}
-.footer-links a{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s}
-.footer-links a:hover{color:var(--text)}
-.footer-copy{font-size:.7rem; color:var(--faint)}
-
-/* ── REVEAL ────────────────────────────────────────── */
-.reveal{opacity:0; transform:translateY(1.6rem); transition:opacity .8s ease, transform .8s ease}
-.reveal.in{opacity:1; transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-
-/* ── RESPONSIVE ────────────────────────────────────── */
-@media(max-width:880px){
-  .nav-links{
-    position:fixed; inset:0 0 auto; top:0; flex-direction:column; gap:1.8rem;
-    background:var(--bg); padding:6rem 2rem 2.5rem; transform:translateY(-100%);
-    transition:transform .4s ease; box-shadow:0 10px 40px rgba(0,0,0,.12);
-  }
-  .nav-links.open{transform:none}
-  .nav-burger{display:flex}
-  .hero-meta{display:none}
-  .theme-row{grid-template-columns:1fr; gap:1rem; padding:2.6rem 0}
-  .theme-num{font-size:1.8rem}
-  .edu-sticky{position:static; min-height:0; grid-template-columns:1fr; gap:2.5rem; padding:0}
-  .edu-scroll{height:auto!important}
-  .edu-stage{max-width:300px; margin:0 auto; aspect-ratio:1/1.2}
-  .edu-hint{display:none}
-  .approach-grid{grid-template-columns:1fr}
-  .approach-cell,.approach-cell:nth-child(even){padding:2.2rem 0; border-left:none}
-  footer{flex-direction:column; text-align:center}
+/* ── research ── */
+.research{background:var(--paper2);transition:background .4s}
+.research .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.viewer{position:sticky;top:12vh;height:76vh;max-height:720px;background:var(--night);overflow:hidden}
+.viewer > img,.viewer > .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s var(--ease)}
+.viewer > .on{opacity:1;transform:none}
+.pcard{position:relative;background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.pcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,7,.15) 0,rgba(7,9,7,.9) 62%)}
+.pc{position:relative;z-index:1;padding:clamp(1.2rem,2.4vw,2rem);padding-bottom:3.4rem;display:flex;flex-direction:column;gap:.8rem}
+.pc .pj{font-family:var(--mono);font-weight:500;font-size:.82rem;color:var(--glow)}
+.pc strong{font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.12;letter-spacing:-.02em}
+.pc .pa{font-size:.95rem;line-height:1.45;color:#b9beb3}
+.pc .pa b{color:#fff;font-weight:600;background:linear-gradient(var(--glow),var(--glow)) 0 100%/100% 2px no-repeat;padding-bottom:2px}
+.pc .pf{font-family:var(--mono);font-weight:500;font-size:.78rem;align-self:flex-start;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:.15rem .6rem}
+.viewer .cap,.viewer .count{position:absolute;z-index:2;color:#fff;background:rgba(7,9,7,.78);padding:.3rem .6rem}
+.viewer .cap{left:.8rem;bottom:.8rem}
+.viewer .count{right:.8rem;top:.8rem}
+.research h2{margin-bottom:clamp(2rem,5vh,4rem)}
+.theme{border-top:1px solid var(--rule);padding:2rem 0 2.2rem;display:grid;grid-template-columns:2.6rem 1fr;gap:.4rem 1rem;transition:opacity .4s}
+.theme:last-child{border-bottom:1px solid var(--rule)}
+.theme .n{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute);padding-top:.5rem}
+.theme .k{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--gfp);margin-bottom:.5rem}
+.theme h3{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:.8rem}
+.theme p{max-width:52ch;color:var(--mute);transition:color .4s}
+.theme .mob{display:none}
+@media(min-width:901px){
+  .themes.live .theme{opacity:.38}
+  .themes.live .theme.on{opacity:1}
+  .themes.live .theme.on p{color:var(--ink)}
 }
 
-/* Lightbox */
-.scope-band img,.photo-grid img{cursor:zoom-in}
-.photo-grid img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.photo-grid figure:hover img{transform:scale(1.04)}
-.lb{position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; background:rgba(8,7,10,.94); opacity:0; visibility:hidden; transition:opacity .3s ease,visibility .3s}
-.lb.open{opacity:1; visibility:visible}
-.lb-img{max-width:min(94vw,1800px); max-height:86vh; object-fit:contain; display:block; box-shadow:0 20px 60px rgba(0,0,0,.5); cursor:zoom-out}
-.lb-cap{position:absolute; left:0; right:0; bottom:18px; text-align:center; color:#e8e1d6; font-size:.85rem; letter-spacing:.04em; padding:0 72px; opacity:.85}
-.lb-btn{position:absolute; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); color:#fff; font-size:1.4rem; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s,border-color .2s}
-.lb-btn:hover,.lb-btn:focus-visible{background:rgba(255,255,255,.16); border-color:#d4aa60; outline:none}
-.lb-close{top:18px; right:18px}
-.lb-prev{left:18px; top:50%; transform:translateY(-50%)}
-.lb-next{right:18px; top:50%; transform:translateY(-50%)}
-@media(max-width:640px){.lb-prev{left:8px}.lb-next{right:8px}.lb-btn{width:40px;height:40px}.lb-cap{padding:0 16px; bottom:12px}}
+/* ── path ── */
+.path .wrap{padding-bottom:0}
+.path-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.path-head p{color:var(--mute)}
+.helix-wrap{display:grid;grid-template-columns:minmax(240px,36%) 1fr;gap:clamp(1.5rem,5vw,5rem);max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.helix{position:sticky;top:0;height:100vh;height:100svh;cursor:grab;touch-action:pan-y}
+.helix.drag{cursor:grabbing}
+.helix canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.steps{padding:14vh 0 22vh}
+.step{min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transform:translateX(0);transition:opacity .5s,transform .7s var(--ease)}
+.step.on{opacity:1;transform:translateX(.6rem)}
+.step .when{font-family:var(--mono);font-weight:500;font-size:.86rem;color:var(--mute);margin-bottom:.9rem;display:flex;gap:.9rem;align-items:baseline}
+.step .when b{font-weight:600;color:var(--gfp);font-size:1.05rem;letter-spacing:-.01em}
+.step h3{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,3.6vw,3.4rem);line-height:1;letter-spacing:-.035em;max-width:16ch}
+.step .org{font-family:var(--mono);font-weight:600;font-size:.9rem;margin:.9rem 0 .9rem;color:var(--ink)}
+.step p{max-width:50ch;color:var(--mute)}
+
+/* ── look closely ── */
+.close{background:var(--night);color:var(--night-ink);padding:clamp(4.5rem,11vh,8rem) 0 clamp(3.5rem,8vh,6rem)}
+.close-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;padding:0 var(--pad);margin-bottom:2.6rem;flex-wrap:wrap}
+.close .label{color:var(--night-mute)}
+.close-head .hint{color:var(--night-mute)}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:0 var(--pad) 1rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing}
+.strip.drag a{pointer-events:none}
+.strip figure{flex:none}
+.strip a{display:block;height:clamp(240px,50vh,460px);overflow:hidden;background:#111}
+.strip img{height:100%;width:auto;max-width:none;transition:transform .9s var(--ease),filter .5s;user-select:none;-webkit-user-drag:none}
+.strip a:hover img{transform:scale(1.05)}
+.strip figcaption{margin-top:.7rem;color:var(--night-mute);max-width:34ch}
+.strip figcaption b{color:var(--night-ink);font-weight:500;margin-right:.5rem}
+
+/* ── step back ── */
+.back-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
+.back-head p{color:var(--mute);max-width:28ch;font-style:italic;font-size:1.3rem;line-height:1.35}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;will-change:transform}
+.col a{display:block;overflow:hidden;background:var(--paper2)}
+.col img{width:100%;height:auto;transition:transform 1s var(--ease)}
+.col a:hover img{transform:scale(1.05)}
+
+/* ── papers ── */
+.papers h2{margin-bottom:1rem}
+.papers .sum{color:var(--mute);max-width:54ch;margin-bottom:clamp(2rem,5vh,3.5rem)}
+.paper{display:grid;grid-template-columns:clamp(4.5rem,12vw,11rem) 1fr auto;gap:1rem clamp(1rem,3vw,2.6rem);align-items:baseline;padding:1.7rem 0;border-top:1px solid var(--rule);text-decoration:none;position:relative}
+.paper:last-of-type{border-bottom:1px solid var(--rule)}
+.paper .y{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4.4vw,4rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .35s}
+.paper:hover .y{color:var(--ink)}
+.paper .t{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.3;max-width:52ch}
+.paper .j{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--mute);margin-top:.55rem;display:flex;gap:1rem;flex-wrap:wrap}
+.paper .j i{font-style:normal;color:var(--gfp)}
+.paper .a{font-family:var(--mono);font-size:1.2rem;transition:transform .35s var(--ease)}
+.paper:hover .a{transform:translateX(.5rem)}
+.all{display:inline-flex;gap:.7rem;margin-top:2.2rem;font-family:var(--mono);font-weight:600;font-size:.9rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.3rem;transition:gap .3s var(--ease),color .2s}
+.all:hover{gap:1.2rem;color:var(--gfp)}
+
+/* ── contact ── */
+.contact{min-height:100svh;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--night)}
+.contact .bg{position:absolute;inset:-8% 0;background:url('images/web/photo-10.jpg') center 40%/cover;will-change:transform}
+.contact::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,9,7,.35) 0,rgba(7,9,7,.1) 40%,rgba(7,9,7,.82) 100%)}
+.contact > div{position:relative;z-index:2;padding:0 var(--pad)}
+.contact .top{padding-top:clamp(6rem,16vh,10rem)}
+.contact h2{font-size:clamp(4rem,15vw,15rem);line-height:.86;letter-spacing:-.05em}
+.contact p{max-width:36ch;margin-top:1.8rem;font-size:1.2rem;line-height:1.45;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.contact .mail{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,4.2vw,3.6rem);letter-spacing:-.02em;text-decoration:none;display:inline-block;border-bottom:2px solid currentColor;line-height:1.15}
+.contact .mail:hover{color:var(--glow)}
+.contact .row{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;padding-bottom:1.6rem}
+.contact .links{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.contact .links a,.copy{font-family:var(--mono);font-weight:500;font-size:.86rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:.2rem}
+.contact .links a:hover,.copy:hover{border-color:#fff;color:var(--glow)}
+.contact small{font-family:var(--mono);font-weight:500;font-size:.78rem;color:rgba(255,255,255,.72);text-align:right;line-height:1.7}
+
+/* ── lightbox ── */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,6,5,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 1rem 1rem;color:#fff}
+.lb.open{display:flex}
+.lb img{max-width:min(100%,1500px);max-height:calc(100vh - 8rem);object-fit:contain}
+.lb p{margin-top:.9rem;color:#b9beb3;text-align:center}
+.lb button{position:absolute;font-family:var(--mono);font-weight:500;font-size:.86rem;color:#fff;padding:.8rem 1rem}
+.lb .x{top:.6rem;right:.8rem}.lb .pv{left:.4rem;top:50%}.lb .nx{right:.4rem;top:50%}
+
+/* ── responsive ── */
+@media(max-width:900px){
+  .nav-links{display:none}.menu-btn{display:inline-block}
+  .hero{flex-direction:column;align-items:stretch}
+  .hero-in{padding-top:6.5rem;padding-bottom:2rem;order:1}
+  .stage{position:relative;width:100%;height:92vw;max-height:70vh;order:2;--r:104px;cursor:default}
+  .stage::after{background:linear-gradient(180deg,var(--night) 0,rgba(7,9,7,0) 22%)}
+  .fig{left:var(--pad);right:var(--pad);text-align:left;bottom:.9rem;color:#d8dcd1}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,4.6rem);max-width:none}
+  .about,.research .grid,.back-head{grid-template-columns:1fr}
+  .portrait{position:relative;top:0;max-width:440px}
+  .eyepiece{right:-.6rem}
+  .viewer{display:none}
+  .theme .mob{display:block;grid-column:1/-1;margin-top:1rem;height:44vw;max-height:300px;overflow:hidden;background:var(--night)}
+  .theme .mob img{width:100%;height:100%;object-fit:cover}
+  .theme .paper-mob{height:auto;max-height:none}
+  .paper-mob .pc{padding-bottom:1.3rem}
+  .helix-wrap{grid-template-columns:64px 1fr;gap:1rem;padding-left:calc(var(--pad) - .6rem)}
+  .steps{padding:3rem 0 5rem}
+  .step{min-height:0;padding:2.2rem 0;opacity:.4}
+  .step.on{transform:none}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .col{gap:8px;transform:none!important}
+  .col:nth-child(3){grid-column:1/-1;flex-direction:row}
+  .col:nth-child(3) a{flex:1}
+  .col:nth-child(3) img{height:100%;object-fit:cover}
+  .paper{grid-template-columns:1fr auto}
+  .paper .y{grid-column:1/-1;font-size:2.2rem}
+  .contact small{text-align:left}
+}
 @media(prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important}
-  .reveal{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+  .js [data-r],.js [data-clip] img,.js .hero h1 .w > span,.js .lede,.js .go,.js .role{opacity:1;transform:none;clip-path:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
-<!-- SVG sharpen filter (used by the Education background image) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="sharpen">
-    <feConvolveMatrix order="3" preserveAlpha="true" edgeMode="duplicate"
-      kernelMatrix="-1 -1 -1  -1 9 -1  -1 -1 -1"/>
-  </filter>
-</svg>
-
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="nav-logo">Pruthvi Kalyandurg</a>
+<header class="nav">
+  <a class="nav-name" href="#top">Pruthvi Kalyandurg</a>
   <div class="nav-right">
-    <ul class="nav-links" id="navlinks">
+    <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#path">Path</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="#photos">Photos</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
-    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="nav-btn menu-btn" id="menu" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#path">Path</a>
+  <a href="publications.html">Publications</a>
+  <a href="#photos">Photos</a>
+  <a href="#contact">Contact</a>
 </nav>
 
-<!-- 01 · HERO -->
-<header class="hero">
-  <div class="hero-bg" style="background-image:url('images/Leaf.jpg')"></div>
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-veil"></div>
-  <div class="hero-inner">
-    <div class="hero-label">Scientist · Entrepreneur · Photographer</div>
-    <h1 class="hero-title">Nature already holds the answers. The work is to <em>decode them</em>, and build.</h1>
-    <p class="hero-sub">
-      I'm a molecular biologist. I spent years studying how plants get sick and how they fight back. Now I'm co-founding a company in Uppsala that builds with biology instead of toxic chemicals.
-    </p>
-    <div class="cta-row">
-      <a href="#education" class="btn btn-primary">Explore the work</a>
-      <a href="#contact" class="btn btn-ghost">Let's talk</a>
-    </div>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="stage" id="stage">
+    <img class="ch-a" src="images/web/channel-green.jpg" alt="Confocal micrograph of a leaf: a green-fluorescent pathogen threads between the plant's cells." width="940" height="1006">
+    <img class="ch-b" src="images/web/channel-fire.jpg" alt="" aria-hidden="true" width="940" height="1006">
+    <div class="ring" id="ring"></div>
+    <p class="fig mono">Inside a leaf, under the microscope. Move the lens, click to change its colour.</p>
   </div>
-  </header>
-
-
-<!-- 02 · ABOUT -->
-<section id="about" class="about">
-  <div class="wrap about-grid">
-    <figure class="about-photo reveal"><img src="images/pruthvi.jpg" alt="Pruthvi Kalyandurg in a greenhouse among plants" width="800" height="800"></figure>
-    <div class="about-text">
-    <div class="tag">About</div>
-    <h2 class="reveal">I study how plants defend themselves, and I build with what I find.</h2>
-    <p class="reveal d1">
-      I grew up in Anantapur, one of the driest districts in India, where every season depends on rain that rarely comes. Seeing farmers there live with that uncertainty shaped my interest early on. I wanted to understand how plants endure stress, and how we could help them do it better.
-    </p>
-    <p class="reveal d1">
-      That interest led me to a degree in biotechnology in Tamil Nadu. Before returning to research, I spent two years with Landmark Worldwide, a global personal development organisation, as an instructional lead and as production supervisor for their courses. Those years taught me a great deal about people, communication and leading teams. Science eventually drew me back, and in Uppsala I found my field: plants, the viruses that infect them, and the long contest between the two.
-    </p>
-    <p class="reveal d2">
-      What has stayed with me through years of research is how capable plants already are of protecting themselves. Nature has spent millions of years refining those defences. I believe the future of agriculture lies in learning from them, working with biology rather than relying on toxic chemicals, and that is what I am building towards with my startup today.
-    </p>
+  <div class="hero-in">
+    <p class="role mono">Scientist · Entrepreneur · Photographer</p>
+    <h1 id="h1">Nature already holds the answers. The work is to <span class="g">decode them,</span> and build.</h1>
+    <p class="lede">I'm a molecular biologist. I spent years studying how plants get sick and how they fight back. Now I'm co-founding a company in Uppsala that builds with biology instead of toxic chemicals.</p>
+    <div class="go">
+      <a href="#research">See the work <span aria-hidden="true">↓</span></a>
+      <a href="#contact">Say hello <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- 03 · RESEARCH THEMES -->
-<section id="research" class="venture">
-  <div class="venture-bg" style="background-image:url('images/Confocal-4.png')"></div>
-  <div class="venture-veil"></div>
-  <div class="wrap">
-    <div class="tag">Research Themes</div>
-    <h2 class="theme-head reveal">What I have worked on</h2>
-
-    <div class="theme-row reveal">
-      <div class="theme-num">01</div>
-      <div>
-        <div class="theme-kicker">RNA Biology</div>
-        <div class="theme-title">RNA silencing as a defence system</div>
-        <p class="theme-desc">Plants and fungi can spot a threat and switch off the genes it needs to survive. I study how that built-in defence works, and how to aim it at one disease without leaving any chemical behind.</p>
-      </div>
+<main>
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait">
+      <figure data-clip><img src="images/pruthvi.jpg" alt="Pruthvi Kalyandurg in a greenhouse among plants" width="800" height="800"></figure>
+      <div class="eyepiece" aria-hidden="true"><img src="images/web/confocal-cells.jpg" alt="" loading="lazy"></div>
+      <figcaption class="mono">Dr. Pruthvi Kalyandurg, PhD. Uppsala, Sweden.</figcaption>
     </div>
-
-    <div class="theme-row reveal">
-      <div class="theme-num">02</div>
-      <div>
-        <div class="theme-kicker">Virology</div>
-        <div class="theme-title">How viruses move and hide</div>
-        <p class="theme-desc">I spent years working out how plant viruses spread from cell to cell, why they change so quickly, and the tricks they use to switch off a plant's immune response.</p>
-      </div>
-    </div>
-
-    <div class="theme-row reveal">
-      <div class="theme-num">03</div>
-      <div>
-        <div class="theme-kicker">Plant–Microbe Interactions</div>
-        <div class="theme-title">The conversation at the interface</div>
-        <p class="theme-desc">A plant is always trading signals with the microbes around it, some harmful and some helpful. I read that exchange to see what keeps a plant healthy and what makes it sick.</p>
-      </div>
-    </div>
-
-    <div class="theme-row reveal">
-      <div class="theme-num">04</div>
-      <div>
-        <div class="theme-kicker">Fungal Biology &amp; Biocontrol</div>
-        <div class="theme-title">Turning biology into protection</div>
-        <p class="theme-desc">Some fungi protect plants by keeping disease in check. I study how they do it, and how to make that protection dependable enough to use on a real farm.</p>
-      </div>
-    </div>
-
-    <div class="theme-row reveal">
-      <div class="theme-num">05</div>
-      <div>
-        <div class="theme-kicker">Translational Science</div>
-        <div class="theme-title">From the journal to the field</div>
-        <p class="theme-desc">Good lab results rarely reach a farmer on their own. My work closes that gap, taking a proven idea and turning it into something that works at scale.</p>
-      </div>
+    <div>
+      <span class="label">About</span>
+      <h2 data-r>I study how plants defend themselves, and I build with what I find.</h2>
+      <p data-r>I grew up in Anantapur, one of the driest districts in India, where every season depends on rain that rarely comes. Seeing farmers there live with that uncertainty shaped my interest early on. I wanted to understand how plants endure stress, and how we could help them do it better.</p>
+      <p data-r>What has stayed with me through years of research is how capable plants already are of protecting themselves. Nature has spent millions of years refining those defences. I believe the future of agriculture lies in learning from them, working with biology rather than relying on toxic chemicals, and that is what I am building towards with my startup today.</p>
     </div>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- EDUCATION / DNA INTERACTION (scroll-driven) -->
-<section id="education" class="alt edu" tabindex="-1">
-  <div class="venture-bg" style="background-image:url('images/confocal-6.jpeg')"></div>
-  <div class="venture-veil"></div>
-  <div class="wrap">
-    <div class="tag">Education &amp; Training</div>
-  </div>
-  <div class="edu-scroll" id="edu-scroll">
-    <div class="edu-sticky">
-      <div class="edu-stage">
-        <canvas id="dna-canvas" role="img" aria-label="Helix of education milestones. The highlighted base moves down as you scroll; arrow keys and the dots also move between stages."></canvas>
-      </div>
-      <div class="edu-panel">
-        <div class="edu-fade" id="edu-content" aria-live="polite"></div>
-        <div class="edu-controls">
-          <div class="edu-dots" id="edu-dots" role="tablist" aria-label="Education milestones"></div>
-          <div class="edu-arrows">
-            <button class="edu-arrow" id="edu-prev" aria-label="Previous milestone">↑</button>
-            <button class="edu-arrow" id="edu-next" aria-label="Next milestone">↓</button>
-          </div>
+<!-- RESEARCH -->
+<section id="research" class="research">
+  <div class="wrap grid">
+    <div class="viewer" id="viewer" aria-hidden="true">
+      <img src="images/web/confocal-merge.jpg" alt="" class="on" loading="lazy">
+      <img src="images/web/confocal-cells.jpg" alt="" loading="lazy">
+      <img src="images/web/confocal-hyphae.jpg" alt="" loading="lazy">
+      <img src="images/web/stereo-1.jpg" alt="" loading="lazy">
+      <div class="pcard v">
+        <img src="images/web/leaves.jpg" alt="" loading="lazy">
+        <div class="pc">
+          <span class="pj">Phytopathology · 2021</span>
+          <strong>Spray-induced gene silencing as a potential tool to control potato late blight disease</strong>
+          <span class="pa"><b>Kalyandurg PB</b>, Sundararajan P, Dubey M, Ghadamgahi F, Zahid MA, Whisson SC, Vetukuri RR</span>
+          <span class="pf">First author</span>
         </div>
-              </div>
+      </div>
+      <span class="count mono" id="vcount">1 / 5</span>
+      <span class="cap mono" id="vcap">Confocal microscopy</span>
+    </div>
+    <div>
+      <span class="label">Research themes</span>
+      <h2 data-r>What I have worked on</h2>
+      <div class="themes" id="themes">
+        <article class="theme on" data-cap="Confocal microscopy">
+          <span class="n">01</span>
+          <div>
+            <div class="k">RNA Biology</div>
+            <h3>RNA silencing as a defence system</h3>
+            <p>Plants and fungi can spot a threat and switch off the genes it needs to survive. I study how that built-in defence works, and how to aim it at one disease without leaving any chemical behind.</p>
+          </div>
+          <div class="mob"><img src="images/web/confocal-merge.jpg" alt="" loading="lazy"></div>
+        </article>
+        <article class="theme" data-cap="Confocal microscopy">
+          <span class="n">02</span>
+          <div>
+            <div class="k">Virology</div>
+            <h3>How viruses move and fight back</h3>
+            <p>I spent years working out how plant viruses spread from cell to cell, why they change so quickly, and the tricks they use to switch off a plant's immune response.</p>
+          </div>
+        </article>
+        <article class="theme" data-cap="Confocal microscopy, scale bar 50 µm">
+          <span class="n">03</span>
+          <div>
+            <div class="k">Plant–Microbe Interactions</div>
+            <h3>The conversation at the interface</h3>
+            <p>A plant is always trading signals with the microbes around it, some harmful and some helpful. I read that exchange to see what keeps a plant healthy and what makes it sick.</p>
+          </div>
+          <div class="mob"><img src="images/web/confocal-hyphae.jpg" alt="" loading="lazy"></div>
+        </article>
+        <article class="theme" data-cap="Stereo microscopy, scale bar 100 µm">
+          <span class="n">04</span>
+          <div>
+            <div class="k">Fungal Biology &amp; Biocontrol</div>
+            <h3>Turning biology into protection</h3>
+            <p>Some fungi protect plants by keeping disease in check. I study how they do it, and how to make that protection dependable enough to use on a real farm.</p>
+          </div>
+        </article>
+        <article class="theme" data-cap="Published paper">
+          <span class="n">05</span>
+          <div>
+            <div class="k">Translational Science</div>
+            <h3>From the journal to the field</h3>
+            <p>Good lab results rarely reach a farmer on their own. My work closes that gap, taking a proven idea and turning it into something that works at scale.</p>
+          </div>
+          <div class="mob paper-mob"><div class="pcard">
+        <img src="images/web/leaves.jpg" alt="" loading="lazy">
+        <div class="pc">
+          <span class="pj">Phytopathology · 2021</span>
+          <strong>Spray-induced gene silencing as a potential tool to control potato late blight disease</strong>
+          <span class="pa"><b>Kalyandurg PB</b>, Sundararajan P, Dubey M, Ghadamgahi F, Zahid MA, Whisson SC, Vetukuri RR</span>
+          <span class="pf">First author</span>
+        </div>
+      </div></div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- MICROSCOPY BAND -->
-<div class="scope-band">
-  <figure><img src="images/sterio.jpeg" alt="Stereo microscopy of dsRNA-treated leaf tissue with pathogen growth" loading="lazy"></figure>
-  <figure><img src="images/confocal%20-3.jpeg" alt="Confocal images of GFP-tagged P. infestans and Cy3-labelled dsRNA uptake" loading="lazy"></figure>
-  <figure><img src="images/Confocal-5.png" alt="Confocal close-up of GFP-tagged P. infestans sporangia" loading="lazy"></figure>
-  <figure><img src="images/Confocal%20-2.avif" alt="GFP-tagged P. infestans alongside Cy3-labelled dsRNA in leaf tissue" loading="lazy"></figure>
-</div>
+<!-- PATH -->
+<section id="path" class="path">
+  <div class="wrap">
+    <div class="path-head">
+      <div><span class="label">Education &amp; training</span><h2 data-r>Anantapur to Uppsala</h2></div>
+      <p class="mono" aria-hidden="true">Scroll to travel the strand. Drag the helix to spin it.</p>
+    </div>
+  </div>
+  <div class="helix-wrap">
+    <div class="helix" id="helix"><canvas id="dna" role="img" aria-label="A rotating DNA double helix. Each highlighted base pair is one stage of my education and career, lit as you scroll."></canvas></div>
+    <div class="steps" id="steps">
+      <article class="step" data-y="2007">
+        <div class="when"><b>2007 – 2011</b><span>Tamil Nadu, India</span></div>
+        <h3>B.Tech, Biotechnology</h3>
+        <div class="org">Kalasalingam University</div>
+        <p>The first reading frame. My thesis mapped the genetic diversity of French bean varieties, an early taste of reading biology through its sequence.</p>
+      </article>
+      <article class="step" data-y="2011">
+        <div class="when"><b>2011 – 2013</b><span>India</span></div>
+        <h3>Leadership &amp; People Development</h3>
+        <div class="org">Landmark Worldwide · Loksatta Party</div>
+        <p>Before going back to science, I led training programmes at Landmark Worldwide, developing people and producing large live events. I also served as an executive member of the Loksatta political party. Years that taught me how to move people toward a shared goal.</p>
+      </article>
+      <article class="step" data-y="2013">
+        <div class="when"><b>2013 – 2014</b><span>Uppsala, Sweden</span></div>
+        <h3>M.Sc, Biology</h3>
+        <div class="org">Uppsala University</div>
+        <p>A thesis on how the hormone abscisic acid shapes root development in Arabidopsis, with Dr. Annelie Carlsbecker. Learning how a few signals decide a plant’s whole architecture.</p>
+      </article>
+      <article class="step" data-y="2015">
+        <div class="when"><b>2015 – 2019</b><span>Uppsala, Sweden</span></div>
+        <h3>Ph.D, Biology · Virology</h3>
+        <div class="org">Swedish University of Agricultural Sciences (SLU)</div>
+        <p>Four years inside the machinery of plant viruses, with Prof. Eugene Savenkov. My thesis covered how Potato mop-top virus varies, moves, and shuts down a plant’s defences.</p>
+      </article>
+      <article class="step" data-y="2020">
+        <div class="when"><b>2020 – 2024</b><span>Alnarp, Sweden</span></div>
+        <h3>Postdoctoral Research</h3>
+        <div class="org">SLU · Department of Plant Breeding</div>
+        <p>I built the experimental backbone for biology-based crop protection: molecular diagnostics, confocal microscopy, and the first demonstration of this protection against the potato late-blight pathogen.</p>
+      </article>
+      <article class="step" data-y="2025">
+        <div class="when"><b>2025 – present</b><span>Uppsala, Sweden</span></div>
+        <h3>Scientist turned founder</h3>
+        <div class="org">Translational science</div>
+        <p>Carrying a decade of RNA biology out of the lab. The same instinct, read carefully and build deliberately, now applied to an early-stage venture.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<!-- PHOTOGRAPHY -->
+<!-- LOOK CLOSELY -->
+<section class="close" id="microscopy" aria-label="Microscopy">
+  <div class="close-head">
+    <div><span class="label">Under the microscope</span><h2 data-r>Look closely.</h2></div>
+    <span class="hint mono" aria-hidden="true">Drag sideways. Click to enlarge. →</span>
+  </div>
+  <div class="strip" id="strip">
+    <figure><a href="images/web/stereo-1.jpg" data-lb="Stained pathogen growth on a leaf surface. Stereo microscope, scale bar 100 µm."><img src="images/web/stereo-1.jpg" alt="Stereo micrograph: blue-stained pathogen threads and spores covering a leaf surface" loading="lazy" width="1600" height="1051"></a><figcaption class="mono"><b>Stereo</b>Pathogen growth on a leaf surface. Scale bar 100 µm.</figcaption></figure>
+    <figure><a href="images/web/sporangia.jpg" data-lb="Sporangia of a green-fluorescent pathogen. Confocal microscope."><img src="images/web/sporangia.jpg" alt="Confocal close-up of three green-fluorescent sporangia on a thread" loading="lazy" width="522" height="398"></a><figcaption class="mono"><b>Confocal</b>Sporangia, close up.</figcaption></figure>
+    <figure><a href="images/web/confocal-hyphae.jpg" data-lb="Hyphae in leaf tissue. Confocal microscope, scale bar 50 µm."><img src="images/web/confocal-hyphae.jpg" alt="Confocal micrograph of yellow-green hyphae weaving through leaf tissue with magenta signal" loading="lazy" width="512" height="512"></a><figcaption class="mono"><b>Confocal</b>Hyphae in leaf tissue. Scale bar 50 µm.</figcaption></figure>
+    <figure><a href="images/web/leaves.jpg" data-lb="Three leaves imaged whole, four days after infection."><img src="images/web/leaves.jpg" alt="Three whole leaves glowing green and red under fluorescence imaging" loading="lazy" width="1344" height="509"></a><figcaption class="mono"><b>Whole leaf</b>Three leaves, four days after infection.</figcaption></figure>
+    <figure><a href="images/web/confocal-cells.jpg" data-lb="Leaf epidermal cells. Confocal microscope."><img src="images/web/confocal-cells.jpg" alt="Confocal micrograph of jigsaw-shaped leaf epidermal cells outlined in red and green" loading="lazy" width="508" height="500"></a><figcaption class="mono"><b>Confocal</b>Leaf epidermal cells.</figcaption></figure>
+    <figure><a href="images/web/stereo-2.jpg" data-lb="Stained pathogen growth on a leaf surface. Stereo microscope, scale bar 100 µm."><img src="images/web/stereo-2.jpg" alt="Stereo micrograph: dense blue-stained spores and threads on a pale leaf surface" loading="lazy" width="1600" height="1051"></a><figcaption class="mono"><b>Stereo</b>Spores and hyphae. Scale bar 100 µm.</figcaption></figure>
+    <figure><a href="images/web/confocal-merge.jpg" data-lb="Pathogen and leaf tissue, two channels merged. Confocal microscope."><img src="images/web/confocal-merge.jpg" alt="Confocal micrograph merging green pathogen threads with red leaf tissue" loading="lazy" width="666" height="704"></a><figcaption class="mono"><b>Confocal</b>Both channels, merged.</figcaption></figure>
+    <figure><a href="images/web/stereo-3.jpg" data-lb="A leaf surface with sparse pathogen growth. Stereo microscope, scale bar 100 µm."><img src="images/web/stereo-3.jpg" alt="Stereo micrograph: a few thin blue threads on an otherwise clear leaf surface" loading="lazy" width="1600" height="1051"></a><figcaption class="mono"><b>Stereo</b>A leaf surface with far less growth. Scale bar 100 µm.</figcaption></figure>
+  </div>
+</section>
+
+<!-- STEP BACK -->
 <section id="photos">
   <div class="wrap">
-    <div class="tag">Outside the lab</div>
-    <h2 class="preview-head reveal">When I am not in the lab, I am usually behind a camera.</h2>
-    <p class="preview-sub reveal d1">Microscopy taught me to look closely. Photography reminds me to step back.</p>
-  </div>
-  <div class="photo-grid">
-    <figure><img src="images/photography/p1/10.jpg" alt="A snow-capped volcano rising above clouds at dusk" loading="lazy"></figure>
-    <figure><img src="images/photography/p1/09.jpg" alt="Wind lifting snow off a mountain ridge" loading="lazy"></figure>
-    <figure><img src="images/photography/p1/01.jpg" alt="A waterfall in a green valley" loading="lazy"></figure>
-    <figure><img src="images/photography/p1/03.jpg" alt="An alpine lake below the mountains" loading="lazy"></figure>
-    <figure><img src="images/photography/p1/05.jpg" alt="An old town street at dusk" loading="lazy"></figure>
-    <figure><img src="images/photography/p1/07.jpg" alt="A rocky hill and palm trees at sunset" loading="lazy"></figure>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- 05 · PUBLICATIONS PREVIEW -->
-<section id="publications">
-  <div class="wrap">
-    <div class="tag">Publications</div>
-    <h2 class="preview-head reveal">Selected papers</h2>
-    <p class="preview-sub reveal d1">Thirteen peer-reviewed papers and two book chapters on plant viruses, RNA biology and how plants and microbes get along. These three are the ones I would point you to first.</p>
-
-    <a class="feat-item reveal" href="publications.html">
-      <div class="feat-year">2021</div>
-      <div>
-        <div class="feat-title">Spray-Induced Gene Silencing as a Potential Tool to Control Potato Late Blight Disease<span class="feat-badge">First author</span></div>
-        <div class="feat-meta">Phytopathology</div>
+    <div class="back-head">
+      <div><span class="label">Outside the lab</span><h2 data-r>When I am not in the lab, I am usually behind a camera.</h2></div>
+      <p data-r>Microscopy taught me to look closely. Photography reminds me to step back.</p>
+    </div>
+    <div class="cols" id="cols">
+      <div class="col" data-s="-50">
+        <a href="images/web/photo-02.jpg" data-lb="" data-clip><img src="images/web/photo-02.jpg" alt="Jagged grey peaks under heavy cloud, seen over a stone wall" loading="lazy" width="1600" height="1066"></a>
+        <a href="images/web/photo-06.jpg" data-lb="" data-clip><img src="images/web/photo-06.jpg" alt="A narrow cobbled alley with café tables in an old town" loading="lazy" width="1080" height="1350"></a>
+        <a href="images/web/photo-07.jpg" data-lb="" data-clip><img src="images/web/photo-07.jpg" alt="A rocky hill and palm trees under a pink sunset" loading="lazy" width="1080" height="720"></a>
       </div>
-    </a>
-    <a class="feat-item reveal d1" href="publications.html">
-      <div class="feat-year">2019</div>
-      <div>
-        <div class="feat-title">Efficient RNA silencing suppression activity of Potato Mop-Top Virus 8K protein is driven by variability and positive selection<span class="feat-badge">First author</span></div>
-        <div class="feat-meta">Virology</div>
+      <div class="col" data-s="60">
+        <a href="images/web/photo-09.jpg" data-lb="" data-clip><img src="images/web/photo-09.jpg" alt="Wind lifting snow off a mountain ridge" loading="lazy" width="1600" height="1201"></a>
+        <a href="images/web/photo-01.jpg" data-lb="" data-clip><img src="images/web/photo-01.jpg" alt="A waterfall dropping into a green valley" loading="lazy" width="1600" height="1066"></a>
+        <a href="images/web/photo-05.jpg" data-lb="" data-clip><img src="images/web/photo-05.jpg" alt="A curving old town street lit up at dusk" loading="lazy" width="1080" height="718"></a>
       </div>
-    </a>
-    <a class="feat-item reveal d2" href="publications.html">
-      <div class="feat-year">2024</div>
-      <div>
-        <div class="feat-title">RNA silencing is a key regulatory mechanism in the biocontrol fungus <em>Clonostachys rosea</em> and wheat interactions</div>
-        <div class="feat-meta">BMC Biology</div>
+      <div class="col" data-s="-20">
+        <a href="images/web/photo-03.jpg" data-lb="" data-clip><img src="images/web/photo-03.jpg" alt="An alpine lake below the mountains" loading="lazy" width="1296" height="864"></a>
+        <a href="images/web/photo-08.jpg" data-lb="" data-clip><img src="images/web/photo-08.jpg" alt="A forested valley rising to a flat-topped mountain" loading="lazy" width="1080" height="810"></a>
+        <a href="images/web/photo-04.jpg" data-lb="" data-clip><img src="images/web/photo-04.jpg" alt="A coastline and harbour seen from the air" loading="lazy" width="1296" height="864"></a>
       </div>
-    </a>
-
-    <a href="publications.html" class="more-link reveal">View all publications →</a>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap contact">
-    <div class="tag" style="justify-content:center">Contact</div>
-    <h2 class="reveal">Say hello.</h2>
-    <p class="reveal d1" style="max-width:34rem;margin:0 auto 1.6rem">Happy to talk about RNA, the future of farming, starting a company, GMOs, photography or philosophy.</p>
-    <div class="contact-links reveal d1">
-      <a href="mailto:hello@drpruthvi.com">hello@drpruthvi.com</a>
-      <a href="https://www.linkedin.com/in/pruthvikalyandurg/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=WvfE15YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-name">Dr. Pruthvi Kalyandurg, PhD</div>
-  <div class="footer-links">
-    <a href="publications.html">Publications</a>
-    <a href="#contact">Contact</a>
+<!-- PAPERS -->
+<section id="publications" class="papers research">
+  <div class="wrap">
+    <span class="label">Publications</span>
+    <h2 data-r>Selected papers</h2>
+    <p class="sum" data-r>Thirteen peer-reviewed papers and two book chapters on plant viruses, RNA biology and how plants and microbes get along. These three are the ones I would point you to first.</p>
+    <a class="paper" href="publications.html" data-r>
+      <span class="y">2021</span>
+      <span><span class="t">Spray-Induced Gene Silencing as a Potential Tool to Control Potato Late Blight Disease</span><span class="j"><span>Phytopathology</span><i>First author</i></span></span>
+      <span class="a" aria-hidden="true">→</span>
+    </a>
+    <a class="paper" href="publications.html" data-r>
+      <span class="y">2019</span>
+      <span><span class="t">Efficient RNA silencing suppression activity of Potato Mop-Top Virus 8K protein is driven by variability and positive selection</span><span class="j"><span>Virology</span><i>First author</i></span></span>
+      <span class="a" aria-hidden="true">→</span>
+    </a>
+    <a class="paper" href="publications.html" data-r>
+      <span class="y">2024</span>
+      <span><span class="t">RNA silencing is a key regulatory mechanism in the biocontrol fungus <em>Clonostachys rosea</em> and wheat interactions</span><span class="j"><span>BMC Biology</span></span></span>
+      <span class="a" aria-hidden="true">→</span>
+    </a>
+    <a class="all" href="publications.html">View all publications <span aria-hidden="true">→</span></a>
   </div>
-  <div class="footer-copy">© <span id="year"></span> Pruthvi Kalyandurg · Uppsala, Sweden</div>
-</footer>
+</section>
+</main>
 
-<script>
-/* ── THEME ─────────────────────────────────────────── */
-(function(){
-  const root=document.documentElement, btn=document.getElementById('theme-toggle');
-  const stored=localStorage.getItem('theme');
-  const sys=window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const init=stored || (sys?'dark':'light');
-  root.setAttribute('data-theme',init); btn.textContent=init==='dark'?'☀':'☾';
-  btn.addEventListener('click',()=>{
-    const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next); btn.textContent=next==='dark'?'☀':'☾';
-    localStorage.setItem('theme',next);
-  });
-})();
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="bg" id="cbg" role="img" aria-label="A snow-capped volcano rising above clouds at dusk"></div>
+  <div class="top">
+    <h2 data-r>Say hello.</h2>
+    <p data-r>Happy to talk about RNA, the future of farming, starting a company, GMOs, photography or philosophy.</p>
+  </div>
+  <div class="row">
+    <div>
+      <a class="mail" href="mailto:hello@drpruthvi.com">hello@drpruthvi.com</a>
+      <div class="links">
+        <button class="copy" id="copy" type="button">Copy address</button>
+        <a href="https://www.linkedin.com/in/pruthvikalyandurg/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://scholar.google.com/citations?user=WvfE15YAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a href="publications.html">Publications</a>
+      </div>
+    </div>
+    <small>© <span id="yr">2026</span> Dr. Pruthvi Kalyandurg, PhD<br>Uppsala, Sweden · All photographs and micrographs are my own.</small>
+  </div>
+</section>
 
-/* ── NAV ───────────────────────────────────────────── */
-(function(){
-  const burger=document.getElementById('burger'), links=document.getElementById('navlinks');
-  burger.addEventListener('click',()=>{
-    const open=links.classList.toggle('open');
-    burger.setAttribute('aria-expanded',open?'true':'false');
-  });
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-
-/* ── REVEAL ────────────────────────────────────────── */
-(function(){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-})();
-
-const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ── HERO SEQUENCE FIELD ───────────────────────────── */
-(function(){
-  const cv=document.getElementById('hero-canvas'); if(!cv) return;
-  const ctx=cv.getContext('2d'); let W,H,DPR,t=0;
-  let accent,pair,bg,ink;
-  function refresh(){const s=getComputedStyle(document.documentElement);accent=s.getPropertyValue('--accent').trim();pair=s.getPropertyValue('--pair').trim();bg=s.getPropertyValue('--canvas').trim();ink=s.getPropertyValue('--text').trim()}
-  refresh();
-  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-  const strands=[]; const NS=5;
-  for(let i=0;i<NS;i++) strands.push({y:0.15+Math.random()*0.7,amp:30+Math.random()*60,freq:.5+Math.random()*1.2,phase:Math.random()*7,speed:.1+Math.random()*.25});
-  const nodes=[]; const NN=44;
-  for(let i=0;i<NN;i++) nodes.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0003,pulse:Math.random()*7});
-
-  function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
-  size(); addEventListener('resize',size);
-
-  function hex(c,a){c=(c||'#8a6120').replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);return`rgba(${r},${g},${b},${a})`}
-  function frame(){
-    t+=REDUCE?0:0.006;
-    ctx.clearRect(0,0,W,H);
-    strands.forEach((s,si)=>{
-      ctx.beginPath();
-      for(let x=-20;x<=W+20;x+=6){
-        const y=s.y*H + Math.sin(x*0.006*s.freq+t*s.speed+s.phase)*s.amp;
-        x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);
-      }
-      ctx.strokeStyle=hex(si%2?pair:accent,0.16); ctx.lineWidth=1.1; ctx.stroke();
-    });
-    for(let i=0;i<strands.length-1;i++){
-      const a=strands[i],b=strands[i+1];
-      for(let x=20;x<W;x+=46){
-        const ya=a.y*H+Math.sin(x*0.006*a.freq+t*a.speed+a.phase)*a.amp;
-        const yb=b.y*H+Math.sin(x*0.006*b.freq+t*b.speed+b.phase)*b.amp;
-        if(Math.abs(ya-yb)<70){ctx.beginPath();ctx.moveTo(x,ya);ctx.lineTo(x,yb);ctx.strokeStyle=hex(ink,0.05);ctx.lineWidth=1;ctx.stroke()}
-      }
-    }
-    nodes.forEach(n=>{
-      n.x+=n.vx;n.y+=n.vy;
-      if(n.x<-.02)n.x=1.02;if(n.x>1.02)n.x=-.02;if(n.y<-.02)n.y=1.02;if(n.y>1.02)n.y=-.02;
-      const a=0.18+Math.sin(t*1.4+n.pulse)*0.12;
-      ctx.beginPath();ctx.arc(n.x*W,n.y*H,n.r,0,7);ctx.fillStyle=hex(accent,Math.max(0.05,a));ctx.fill();
-    });
-    if(!REDUCE) requestAnimationFrame(frame);
-  }
-  frame();
-})();
-
-/* ── EDUCATION DNA INTERACTION ─────────────────────── */
-(function(){
-  const MILES=[
-    {year:'2007 – 2011 · Tamil Nadu, India',degree:'B.Tech, <em>Biotechnology</em>',org:'Kalasalingam University',detail:'The first reading frame. My thesis mapped the genetic diversity of French bean varieties, an early taste of reading biology through its sequence.'},
-    {year:'2011 – 2013 · India',degree:'Leadership &amp; <em>People Development</em>',org:'Landmark Worldwide · Loksatta Party',detail:'Before going back to science, I led training programmes at Landmark Worldwide, developing people and producing large live events. I also served as an executive member of the Loksatta political party. Years that taught me how to move people toward a shared goal.'},
-    {year:'2013 – 2014 · Uppsala, Sweden',degree:'M.Sc, <em>Biology</em>',org:'Uppsala University',detail:'A thesis on how the hormone abscisic acid shapes root development in Arabidopsis, with Dr. Annelie Carlsbecker. Learning how a few signals decide a plant’s whole architecture.'},
-    {year:'2015 – 2019 · Uppsala, Sweden',degree:'Ph.D, <em>Biology · Virology</em>',org:'Swedish University of Agricultural Sciences (SLU)',detail:'Four years inside the machinery of plant viruses, with Prof. Eugene Savenkov. My thesis covered how Potato mop-top virus varies, moves, and shuts down a plant’s defences.'},
-    {year:'2020 – 2024 · Alnarp, Sweden',degree:'Postdoctoral <em>Research</em>',org:'SLU · Department of Plant Breeding',detail:'I built the experimental backbone for biology-based crop protection: molecular diagnostics, confocal microscopy, and the first demonstration of this protection against the potato late-blight pathogen.'},
-    {year:'2025 – present · Uppsala, Sweden',degree:'Founder, <em>by training</em>',org:'Translational science',detail:'Carrying a decade of RNA biology out of the lab. The same instinct, read carefully and build deliberately, now applied to an early-stage venture.'}
-  ];
-  const cv=document.getElementById('dna-canvas');
-  const content=document.getElementById('edu-content');
-  const dotsWrap=document.getElementById('edu-dots');
-  if(!cv) return;
-  const ctx=cv.getContext('2d');
-  let W,H,DPR,active=0,activeF=0,idle=0;
-  const N=MILES.length;
-  const track=document.getElementById('edu-scroll');
-  const mqM=window.matchMedia('(max-width:880px)');
-  function scrollMode(){return !REDUCE && !mqM.matches}
-  let accent,pair,ink;
-  function refresh(){const s=getComputedStyle(document.documentElement);accent=s.getPropertyValue('--accent').trim();pair=s.getPropertyValue('--pair').trim();ink=s.getPropertyValue('--text').trim();}
-  refresh();
-  new MutationObserver(()=>{refresh();if(REDUCE)drawStatic()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-  function hex(c,a){c=(c||'#8a6120').replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);return`rgba(${r},${g},${b},${a})`}
-  function setTrackHeight(){track.style.height = scrollMode() ? (window.innerHeight + (N-1)*window.innerHeight*0.62)+'px' : 'auto'}
-  function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);setTrackHeight();if(REDUCE)drawStatic()}
-  size(); addEventListener('resize',size);
-
-  MILES.forEach((m,i)=>{
-    const d=document.createElement('button');
-    d.className='edu-dot';d.setAttribute('role','tab');
-    d.setAttribute('aria-label',m.degree.replace(/<[^>]+>/g,''));
-    d.addEventListener('click',()=>goTo(i));
-    dotsWrap.appendChild(d);
-  });
-  const dots=[...dotsWrap.children];
-
-  function render(i){
-    const m=MILES[i];
-    content.style.opacity=0;content.style.transform='translateY(8px)';
-    setTimeout(()=>{
-      content.innerHTML=`<div class="edu-year">${m.year}</div>
-        <div class="edu-degree">${m.degree}</div>
-        <div class="edu-org">${m.org}</div>
-        <p class="edu-detail">${m.detail}</p>`;
-      content.style.opacity=1;content.style.transform='none';
-    },REDUCE?0:200);
-    dots.forEach((d,k)=>d.setAttribute('aria-selected',k===i?'true':'false'));
-  }
-  function setActive(i){i=((i%N)+N)%N;if(i!==active){active=i;render(i)}}
-
-  /* scroll progress → continuous glow position + active index */
-  function onScroll(){
-    if(!scrollMode()) return;
-    const total=track.offsetHeight-window.innerHeight;
-    const passed=Math.min(Math.max(-track.getBoundingClientRect().top,0),total);
-    const p=total>0?passed/total:0;
-    activeF=p*(N-1);
-    setActive(Math.round(activeF));
-  }
-  addEventListener('scroll',onScroll,{passive:true});
-
-  function goTo(i){
-    i=Math.max(0,Math.min(N-1,i));
-    if(scrollMode()){
-      const total=track.offsetHeight-window.innerHeight;
-      const trackTop=track.getBoundingClientRect().top+window.scrollY;
-      window.scrollTo({top:trackTop + (N>1?(i/(N-1))*total:0), behavior:'smooth'});
-    } else { activeF=i; setActive(i); drawStatic(); }
-  }
-
-  function draw(){
-    idle += scrollMode()?0.0016:0.004;
-    ctx.clearRect(0,0,W,H);
-    const cx=W*0.5, top=H*0.10, bot=H*0.90, span=bot-top;
-    const R=Math.min(W*0.30,150);
-    function strand(off,color){
-      ctx.beginPath();
-      for(let s=0;s<=120;s++){
-        const f=s/120, y=top+span*f;
-        const a=idle + f*(Math.PI*2*((N-1)/N)) - activeF*(Math.PI*2/N) + off;
-        const x=cx+Math.cos(a)*R;
-        s===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-      }
-      ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();
-    }
-    strand(0,hex(accent,0.32));
-    strand(Math.PI,hex(pair,0.30));
-    const pts=[];
-    for(let i=0;i<N;i++){
-      const a=idle + i*(Math.PI*2/N) - activeF*(Math.PI*2/N);
-      const y=top+span*(i/(N-1));
-      pts.push({i,x:cx+Math.cos(a)*R,y,z:Math.sin(a),a});
-    }
-    pts.forEach(p=>{const x2=cx+Math.cos(p.a+Math.PI)*R;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(x2,p.y);ctx.strokeStyle=hex(ink,0.10);ctx.lineWidth=1;ctx.stroke()});
-    pts.slice().sort((a,b)=>a.z-b.z).forEach(p=>{
-      const lit=Math.max(0,1-Math.abs(p.i-activeF));
-      const depth=(p.z+1)/2, r=4+depth*5+lit*5;
-      if(lit>0.01){
-        const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,34);
-        g.addColorStop(0,hex(accent,0.30*lit));g.addColorStop(1,hex(accent,0));
-        ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,34,0,7);ctx.fill();
-        const a2=p.a+Math.PI,x2=cx+Math.cos(a2)*R,d2=(Math.sin(a2)+1)/2;
-        ctx.beginPath();ctx.arc(x2,p.y,4+d2*4,0,7);ctx.fillStyle=hex(pair,(0.45+d2*0.4)*Math.max(0.3,lit));ctx.fill();
-      }
-      ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);
-      ctx.fillStyle = lit>0.01 ? hex(accent,0.4+0.6*lit) : hex(ink,0.10+depth*0.18);
-      ctx.fill();
-      if(lit>0.5){ctx.lineWidth=1.5;ctx.strokeStyle=hex(accent,0.9*lit);ctx.stroke()}
-    });
-    requestAnimationFrame(draw);
-  }
-  function drawStatic(){
-    ctx.clearRect(0,0,W,H);
-    const cx=W*0.5,top=H*0.1,bot=H*0.9,span=bot-top,R=Math.min(W*0.22,90);
-    ctx.beginPath();ctx.moveTo(cx-R,top);ctx.lineTo(cx-R,bot);ctx.strokeStyle=hex(accent,0.3);ctx.lineWidth=1.4;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx+R,top);ctx.lineTo(cx+R,bot);ctx.strokeStyle=hex(pair,0.3);ctx.lineWidth=1.4;ctx.stroke();
-    for(let i=0;i<N;i++){
-      const y=top+span*(i/(N-1));
-      ctx.beginPath();ctx.moveTo(cx-R,y);ctx.lineTo(cx+R,y);ctx.strokeStyle=hex(ink,0.1);ctx.stroke();
-      const on=i===active;
-      ctx.beginPath();ctx.arc(cx-R,y,on?8:5,0,7);ctx.fillStyle=on?accent:hex(ink,0.18);ctx.fill();
-      ctx.beginPath();ctx.arc(cx+R,y,on?7:5,0,7);ctx.fillStyle=on?pair:hex(ink,0.18);ctx.fill();
-    }
-  }
-
-  document.getElementById('edu-next').addEventListener('click',()=>goTo(active+1));
-  document.getElementById('edu-prev').addEventListener('click',()=>goTo(active-1));
-  cv.addEventListener('click',()=>goTo(active+1));
-  document.getElementById('education').addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goTo(active+1)}
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goTo(active-1)}
-  });
-  mqM.addEventListener('change',()=>{setTrackHeight();if(REDUCE||!scrollMode())drawStatic()});
-
-  render(0);
-  if(REDUCE){drawStatic()}else{draw()}
-  onScroll();
-})();
-</script>
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
-  <button class="lb-btn lb-close" aria-label="Close">&times;</button>
-  <button class="lb-btn lb-prev" aria-label="Previous image">&#8592;</button>
-  <img class="lb-img" alt="">
-  <button class="lb-btn lb-next" aria-label="Next image">&#8594;</button>
-  <div class="lb-cap"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbx">Close ✕</button>
+  <button class="pv" id="lbp" aria-label="Previous image">←</button>
+  <button class="nx" id="lbn" aria-label="Next image">→</button>
+  <img id="lbi" alt="">
+  <p class="mono" id="lbc"></p>
 </div>
+
 <script>
-(()=>{
-  const lb=document.getElementById('lightbox'), big=lb.querySelector('.lb-img'), cap=lb.querySelector('.lb-cap');
-  let set=[], i=0, last=null;
-  function show(n){i=(n+set.length)%set.length; const im=set[i]; big.src=im.currentSrc||im.src; big.alt=im.alt; cap.textContent=im.alt||'';
-    lb.querySelector('.lb-prev').style.display=lb.querySelector('.lb-next').style.display=set.length>1?'':'none'}
-  function open(group,n){set=group; last=document.activeElement; show(n); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; lb.querySelector('.lb-close').focus()}
-  function close(){lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(last)last.focus()}
-  document.querySelectorAll('.scope-band, .photo-grid').forEach(g=>{
-    const imgs=[...g.querySelectorAll('img')];
-    imgs.forEach((im,n)=>{im.tabIndex=0; im.setAttribute('role','button');
-      im.addEventListener('click',()=>open(imgs,n));
-      im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(imgs,n)}})});
+(function(){
+'use strict';
+var root=document.documentElement;
+var REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+/* menu */
+var mb=$('#menu'),sheet=$('#sheet');
+function menu(o){sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''}
+mb.addEventListener('click',function(){menu(!sheet.classList.contains('open'))});
+$$('a',sheet).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+$('#yr').textContent=new Date().getFullYear();
+
+/* hero headline: word masks */
+var h1=$('#h1');
+(function split(node){
+  [].slice.call(node.childNodes).forEach(function(n){
+    if(n.nodeType===3){
+      var f=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function(t){
+        if(!t)return;
+        if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
+        var w=document.createElement('span');w.className='w';
+        var i=document.createElement('span');i.textContent=t;w.appendChild(i);f.appendChild(w);
+      });
+      node.replaceChild(f,n);
+    }else if(n.nodeType===1){split(n)}
   });
-  lb.querySelector('.lb-close').onclick=close;
-  lb.querySelector('.lb-prev').onclick=e=>{e.stopPropagation();show(i-1)};
-  lb.querySelector('.lb-next').onclick=e=>{e.stopPropagation();show(i+1)};
-  lb.addEventListener('click',e=>{if(e.target===lb||e.target===big)close()});
-  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')show(i-1); else if(e.key==='ArrowRight')show(i+1)});
-  let x0=null; lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50)show(dx<0?i+1:i-1); x0=null});
+})(h1);
+$$('.w > span',h1).forEach(function(s,i){s.style.transitionDelay=(i*45)+'ms'});
+requestAnimationFrame(function(){requestAnimationFrame(function(){$('.hero').classList.add('on')})});
+
+/* hero lens: reveals the second channel of the same field */
+(function(){
+  var st=$('#stage'),ring=$('#ring'),b=$('.ch-b',st);
+  var x=.62,y=.4,tx=x,ty=y,last=0,t0=performance.now(),seen=true;
+  function size(){return st.getBoundingClientRect()}
+  st.addEventListener('pointermove',function(e){var r=size();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;last=performance.now()});
+  st.addEventListener('pointerdown',function(e){var r=size();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;last=performance.now()});
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)requestAnimationFrame(tick)}).observe(st);
+  function paint(){
+    var r=size();
+    b.style.setProperty('--x',(x*100).toFixed(2)+'%');b.style.setProperty('--y',(y*100).toFixed(2)+'%');
+    ring.style.transform='translate('+(x*r.width).toFixed(1)+'px,'+(y*r.height).toFixed(1)+'px)';
+  }
+  function tick(now){
+    if(!seen)return;
+    if(!REDUCE && now-last>2200){var t=(now-t0)/1000;tx=.5+.3*Math.sin(t*.42);ty=.47+.27*Math.sin(t*.31+1.3)}
+    x+=(tx-x)*.09;y+=(ty-y)*.09;paint();
+    requestAnimationFrame(tick);
+  }
+  paint();requestAnimationFrame(tick);
+  addEventListener('resize',paint);
+  /* click cycles the lookup table used to colour the second channel */
+  var luts=[['fire','rgba(255,90,170,.5)'],['ice','rgba(60,190,255,.5)'],['red','rgba(255,70,50,.5)']],li=0;
+  st.addEventListener('click',function(){
+    li=(li+1)%luts.length;b.src='images/web/channel-'+luts[li][0]+'.jpg';
+    ring.style.setProperty('--halo',luts[li][1]);
+  });
+  addEventListener('load',function(){['ice','red'].forEach(function(n){new Image().src='images/web/channel-'+n+'.jpg'})});
+})();
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('[data-r],[data-clip]').forEach(function(el){io.observe(el)});
+
+/* research: viewer follows the theme in focus */
+var themes=$$('.theme'),vimgs=$$('#viewer > img, #viewer > .v'),vcap=$('#vcap'),vcount=$('#vcount'),cur=0;
+$('#themes').classList.add('live');
+function show(i){
+  if(i===cur)return;cur=i;
+  themes.forEach(function(t,k){t.classList.toggle('on',k===i)});
+  vimgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
+  vcap.textContent=themes[i].getAttribute('data-cap');vcount.textContent=(i+1)+' / '+themes.length;
+}
+themes.forEach(function(t,i){t.addEventListener('mouseenter',function(){show(i)})});
+
+/* path, photo columns, contact parallax: one scroll loop */
+var cols=$$('.col'),colsWrap=$('#cols'),cbg=$('#cbg'),contact=$('#contact');
+var wide=window.matchMedia('(min-width:901px)');
+function nearest(list,line){var best=0,d=1e9;list.forEach(function(el,i){var r=el.getBoundingClientRect();var c=Math.abs((r.top+Math.min(r.height,160)/2)-line);if(c<d){d=c;best=i}});return best}
+var ticking=false;
+function onScroll(){
+  ticking=false;var vh=innerHeight;
+  var tr=$('#themes').getBoundingClientRect();
+  if(tr.top<vh&&tr.bottom>0&&wide.matches)show(nearest(themes,vh*.42));
+  if(!REDUCE){
+    var cr=colsWrap.getBoundingClientRect();
+    if(wide.matches&&cr.top<vh&&cr.bottom>0){
+      var q=((vh/2)-(cr.top+cr.height/2))/(vh/2+cr.height/2);
+      cols.forEach(function(c){c.style.transform='translate3d(0,'+(q*parseFloat(c.getAttribute('data-s'))).toFixed(1)+'px,0)'});
+    }
+    var br=contact.getBoundingClientRect();
+    if(br.top<vh&&br.bottom>0){cbg.style.transform='translate3d(0,'+(-(br.top/vh)*6).toFixed(2)+'%,0)'}
+  }
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+var nav=$('.nav'),ly=scrollY;
+addEventListener('scroll',function(){var y=scrollY;if(sheet.classList.contains('open'))return;nav.classList.toggle('up',y>ly&&y>innerHeight*.6);ly=y},{passive:true});
+
+/* path: a double helix you travel along. One lit base pair per milestone. */
+(function(){
+  var box=$('#helix'),cv=$('#dna'),ctx=cv.getContext('2d'),steps=$$('.step'),N=steps.length;
+  var W=0,H=0,DPR=1,seen=false,raf=0;
+  var pos=0,target=0,active=-1;           /* position along the strand, in milestones */
+  var spin=0,vel=0,dragging=false,px=0,moved=0,last=performance.now();
+  var mx=0,tmx=0;                          /* pointer lean */
+  var C={};
+  function rgb(h){h=h.trim().replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+  function col(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
+  function colours(){var s=getComputedStyle(root);C.a=rgb(s.getPropertyValue('--gfp'));C.b=rgb(s.getPropertyValue('--cy3'));C.ink=rgb(s.getPropertyValue('--ink'));C.paper=rgb(s.getPropertyValue('--paper'))}
+  colours();
+  function size(){
+    var r=box.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);kick();
+  }
+  if(window.ResizeObserver){new ResizeObserver(size).observe(box)}else{addEventListener('resize',size)}
+
+  /* where are we between milestones, given the scroll position */
+  function measure(){
+    var mid=innerHeight*.5,c=steps.map(function(s){var r=s.getBoundingClientRect();return r.top+r.height/2});
+    var t;
+    if(mid<=c[0])t=Math.max(-.6,(mid-c[0])/innerHeight);
+    else if(mid>=c[N-1])t=N-1+Math.min(.6,(mid-c[N-1])/innerHeight);
+    else{for(var i=0;i<N-1;i++){if(mid>=c[i]&&mid<c[i+1]){t=i+(mid-c[i])/(c[i+1]-c[i]);break}}}
+    target=t;
+    var a=Math.max(0,Math.min(N-1,Math.round(t)));
+    if(a!==active){active=a;steps.forEach(function(s,k){s.classList.toggle('on',k===a)})}
+    kick();
+  }
+  addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);
+
+  var GAP,M=6,TW=.5;                       /* rung spacing, rungs per milestone, twist per rung */
+  function draw(now){
+    raf=0;
+    var dt=Math.min(50,now-last);last=now;
+    var d=target-pos;pos+=REDUCE?d:d*Math.min(1,dt*.007);
+    if(!dragging){spin+=vel;vel*=.94}
+    if(!REDUCE)spin+=dt*.00022;
+    mx+=(tmx-mx)*.06;
+    var small=W<140;
+    GAP=small?20:Math.max(22,Math.min(30,H/30));
+    var R=small?W*.3:Math.min(W*.27,118),cx=small?W*.5:W*.56,cy=H*.5;
+    var rot=spin+pos*1.7;
+    ctx.clearRect(0,0,W,H);
+    function fade(y){var e=H*.16,f=Math.min(y/e,(H-y)/e);return Math.max(0,Math.min(1,f))}
+    function rad(y){var q=(y-cy)/(GAP*3.2);return R*(1+.26*Math.exp(-q*q))}
+    function lean(y){return mx*(y-cy)*.06}
+    /* strand geometry at a continuous rung index */
+    function at(k){var y=cy+(k-pos*M)*GAP,a=k*TW+rot;return {y:y,a:a,r:rad(y),x:cx+lean(y)}}
+    var k0=Math.floor(pos*M-cy/GAP)-1,k1=Math.ceil(pos*M+cy/GAP)+1;
+    function strand(off,c,front){
+      var st=.2,prev=null;
+      for(var k=k0;k<=k1;k+=st){
+        var g=at(k),z=Math.sin(g.a+off),x=g.x+Math.cos(g.a+off)*g.r;
+        if(prev&&((z>=0)===front)){
+          var dp=(z+1)/2,f=fade(g.y);
+          ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(x,g.y);
+          ctx.strokeStyle=col(c,(.18+.82*dp)*f);ctx.lineWidth=(small?1.2:1.6)+dp*(small?1.6:3.2);ctx.lineCap='round';ctx.stroke();
+        }
+        prev={x:x,y:g.y};
+      }
+    }
+    strand(0,C.a,false);strand(Math.PI,C.b,false);
+    /* base pairs */
+    var t=now/1000;
+    for(var k=k0;k<=k1;k++){
+      var g=at(k),f=fade(g.y);if(f<=0)continue;
+      var cs=Math.cos(g.a),z=Math.sin(g.a),x1=g.x+cs*g.r,x2=g.x-cs*g.r;
+      var m=k/M,isM=k%M===0&&m>=0&&m<N,lit=isM?Math.max(0,1-Math.abs(m-pos)):0;
+      if(isM){
+        if(lit>.02){
+          var gr=Math.min(g.r*1.7,g.x,W-g.x),gl=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,gr);
+          gl.addColorStop(0,col(C.a,.2*lit*f));gl.addColorStop(.55,col(C.b,.06*lit*f));gl.addColorStop(1,col(C.b,0));
+          ctx.fillStyle=gl;ctx.beginPath();ctx.arc(g.x,g.y,gr,0,7);ctx.fill();
+        }
+        var w=(small?2:2.5)+lit*(small?2:3.5),al=(.45+.55*lit)*f;
+        ctx.lineCap='round';ctx.lineWidth=w;
+        ctx.beginPath();ctx.moveTo(x1,g.y);ctx.lineTo(g.x,g.y);ctx.strokeStyle=col(C.a,al);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(x2,g.y);ctx.strokeStyle=col(C.b,al);ctx.stroke();
+        var n1=(small?3.5:5)+((z+1)/2)*(small?2:4)+lit*(small?2:5),n2=(small?3.5:5)+((1-z)/2)*(small?2:4)+lit*(small?2:5);
+        ctx.beginPath();ctx.arc(x1,g.y,n1,0,7);ctx.fillStyle=col(C.a,f);ctx.fill();
+        ctx.beginPath();ctx.arc(x2,g.y,n2,0,7);ctx.fillStyle=col(C.b,f);ctx.fill();
+        if(lit>.5&&!REDUCE){
+          var pu=(t*.9)%1;
+          ctx.beginPath();ctx.arc(x1,g.y,n1+pu*16,0,7);ctx.strokeStyle=col(C.a,(1-pu)*.6*lit);ctx.lineWidth=1.2;ctx.stroke();
+          ctx.beginPath();ctx.arc(x2,g.y,n2+pu*16,0,7);ctx.strokeStyle=col(C.b,(1-pu)*.6*lit);ctx.stroke();
+        }
+        if(!small){
+          ctx.font=(lit>.5?'600 ':'400 ')+(13+lit*9).toFixed(1)+'px "Schibsted Grotesk",sans-serif';
+          ctx.textAlign='right';ctx.textBaseline='middle';
+          ctx.fillStyle=col(C.ink,(.3+.7*lit)*f);
+          ctx.fillText(steps[m].getAttribute('data-y'),g.x-g.r-22,g.y);
+        }
+      }else{
+        var dp1=(z+1)/2;
+        ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,g.y);ctx.lineTo(x2,g.y);ctx.strokeStyle=col(C.ink,(.07+.13*Math.abs(cs))*f);ctx.stroke();
+        ctx.beginPath();ctx.arc(x1,g.y,1.4+dp1*1.8,0,7);ctx.fillStyle=col(C.a,(.3+.6*dp1)*f);ctx.fill();
+        ctx.beginPath();ctx.arc(x2,g.y,1.4+(1-dp1)*1.8,0,7);ctx.fillStyle=col(C.b,(.3+.6*(1-dp1))*f);ctx.fill();
+      }
+    }
+    strand(0,C.a,true);strand(Math.PI,C.b,true);
+    var busy=Math.abs(target-pos)>.0005||Math.abs(vel)>.0004||dragging||Math.abs(tmx-mx)>.002;
+    if(seen&&(!REDUCE||busy))kick();
+  }
+  function kick(){if(!raf&&seen)raf=requestAnimationFrame(draw)}
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen){last=performance.now();measure()}}).observe(box);
+
+  /* drag to spin, click a lit pair to jump */
+  box.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;moved=0;vel=0;box.classList.add('drag')});
+  addEventListener('pointermove',function(e){
+    var r=box.getBoundingClientRect();
+    if(e.clientY>r.top&&e.clientY<r.bottom)tmx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth/2)));
+    if(!dragging)return;var dx=e.clientX-px;px=e.clientX;moved+=Math.abs(dx);spin+=dx*.012;vel=dx*.012;kick();
+  });
+  function up(e){
+    if(!dragging)return;dragging=false;box.classList.remove('drag');
+    if(moved<6&&e&&e.type==='pointerup'){
+      var r=box.getBoundingClientRect(),y=e.clientY-r.top,best=-1,bd=80;
+      for(var m=0;m<N;m++){var yy=H/2+(m-pos)*M*GAP,dd=Math.abs(yy-y);if(dd<bd){bd=dd;best=m}}
+      if(best>-1){var s=steps[best].getBoundingClientRect();scrollTo({top:scrollY+s.top+s.height/2-innerHeight/2,behavior:REDUCE?'auto':'smooth'})}
+    }
+    kick();
+  }
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  size();measure();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+
+/* microscopy strip: drag to scroll with a mouse */
+(function(){
+  var s=$('#strip'),down=false,sx=0,sl=0,moved=false;
+  s.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=s.scrollLeft});
+  addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-sx;if(Math.abs(d)>5){moved=true;s.classList.add('drag')}s.scrollLeft=sl-d});
+  addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){s.classList.remove('drag');moved=false},0)});
+  s.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+  s.addEventListener('dragstart',function(e){e.preventDefault()});
+})();
+
+/* lightbox */
+(function(){
+  var lb=$('#lb'),img=$('#lbi'),cap=$('#lbc'),items=$$('[data-lb]'),i=0,from=null;
+  function open(k){i=(k+items.length)%items.length;var a=items[i],m=$('img',a);img.src=a.getAttribute('href');img.alt=m.alt;cap.textContent=a.getAttribute('data-lb')||m.alt;lb.classList.add('open');document.body.style.overflow='hidden'}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(from)from.focus()}
+  items.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();from=a;open(k);$('#lbx').focus()})});
+  $('#lbx').addEventListener('click',close);
+  $('#lbp').addEventListener('click',function(e){e.stopPropagation();open(i-1)});
+  $('#lbn').addEventListener('click',function(e){e.stopPropagation();open(i+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(i-1);if(e.key==='ArrowRight')open(i+1)});
+})();
+
+/* copy email */
+var cp=$('#copy');
+cp.addEventListener('click',function(){
+  var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy address'},1600)};
+  if(navigator.clipboard){navigator.clipboard.writeText('hello@drpruthvi.com').then(done,function(){location.href='mailto:hello@drpruthvi.com'})}else{location.href='mailto:hello@drpruthvi.com'}
+});
 })();
 </script>
 </body>
